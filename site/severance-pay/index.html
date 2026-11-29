@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직금 계산기 (퇴직소득세·세후 수령액·지급기한까지) | 하우머치노트</title>
+<meta name="description" content="퇴직금 계산기입니다. 입사일, 마지막 근무일, 퇴직 전 3개월 급여를 넣으면 1일 평균임금, 법정 퇴직금, 퇴직소득세, 세후 수령액, 지급 기한까지 한 번에 계산합니다.">
+<link rel="canonical" href="https://howmuchnote.com/severance-pay/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="하우머치노트">
+<meta property="og:title" content="퇴직금 계산기 (퇴직소득세·세후 수령액·지급기한까지) | 하우머치노트"><meta property="og:description" content="퇴직금 계산기입니다. 입사일, 마지막 근무일, 퇴직 전 3개월 급여를 넣으면 1일 평균임금, 법정 퇴직금, 퇴직소득세, 세후 수령액, 지급 기한까지 한 번에 계산합니다.">
+<meta property="og:url" content="https://howmuchnote.com/severance-pay/"><meta property="og:image" content="https://howmuchnote.com/assets/og.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#0d223a">
+<link rel="alternate" type="application/rss+xml" title="하우머치노트" href="https://howmuchnote.com/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "퇴직금 계산기 (퇴직소득세·세후 수령액·지급기한까지)", "url": "https://howmuchnote.com/severance-pay/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "description": "퇴직금 계산기입니다. 입사일, 마지막 근무일, 퇴직 전 3개월 급여를 넣으면 1일 평균임금, 법정 퇴직금, 퇴직소득세, 세후 수령액, 지급 기한까지 한 번에 계산합니다.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "dateModified": "2026-11-23"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하우머치노트", "item": "https://howmuchnote.com/"}, {"@type": "ListItem", "position": 2, "name": "급여·근로", "item": "https://howmuchnote.com/salary/"}, {"@type": "ListItem", "position": 3, "name": "퇴직금 계산기", "item": "https://howmuchnote.com/severance-pay/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1년에서 며칠 모자라면 퇴직금을 못 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 계속근로기간이 1년 미만이면 법정 퇴직금 지급 의무가 없습니다. 입사일부터 마지막 근무일까지가 365일 이상인지 확인하세요."}}, {"@type": "Question", "name": "수습 기간도 근무 기간에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "들어갑니다. 수습 기간도 근로계약 기간이므로 재직일수에 포함됩니다."}}, {"@type": "Question", "name": "퇴직금을 늦게 주면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직일로부터 14일이 지나도 지급하지 않으면 고용노동부에 임금체불 진정을 낼 수 있고, 연 20%의 지연이자를 청구할 수 있습니다."}}]}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8595603453269921" crossorigin="anonymous"></script><meta name="naver-site-verification" content="9372588af8ea4c3378bd137db16d7f29e2550924" /><meta name="p:domain_verify" content="a77cabe2ac59b50ce2cbe1a590c44730"/>
+</head><body>
+<header class="top"><div class="wrap top-in">
+<a class="logo" href="/"><span class="logo-mark">₩</span>하우머치노트</a>
+<nav class="cats"><a href="/family/">결혼·가족</a><a href="/home/">집·이사</a><a href="/money/">월급·세금</a><a href="/living/">생활·소비</a><a href="/study/">교육·자격증</a><a href="/calculators/" class="nav-calc on">계산기</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="/">홈</a> › <a href="/calculators/">계산기</a> › <a href="/salary/">급여·근로</a></p>
+<h1>퇴직금 계산기 (퇴직소득세·세후 수령액·지급기한까지)</h1>
+<p class="lead">입사일과 마지막 근무일, 퇴직 전 3개월 급여만 넣으면 퇴직금과 퇴직소득세, 세금을 뗀 수령액, 지급 기한까지 계산합니다. 상여금·연차수당·통상임금도 반영할 수 있습니다.</p>
+<section class="calc" id="calc"><form id="calcForm" autocomplete="off">
+<div class="row">
+  <div class="fld"><label for="start">입사일</label><div class="in"><input id="start" type="date" value="2022-03-02"></div></div>
+  <div class="fld"><label for="last">마지막 근무일</label><div class="in"><input id="last" type="date" value="2026-11-30"></div>
+    <div class="hint">퇴직일은 마지막 근무일의 다음 날로 자동 계산합니다.</div></div>
+  <div class="fld"><label for="wage3">퇴직 전 3개월 급여 합계 (세전)</label><div class="in"><input id="wage3" inputmode="numeric" data-money value="10,500,000"><span class="u">원</span></div>
+    <div class="hint">기본급과 매달 받은 수당을 모두 더한 금액입니다.</div></div>
+  <div class="fld"><label for="bonus">최근 1년 상여금 합계</label><div class="in"><input id="bonus" inputmode="numeric" data-money value="0"><span class="u">원</span></div></div>
+  <div class="fld"><label for="leave">전년도 미사용 연차수당</label><div class="in"><input id="leave" inputmode="numeric" data-money value="0"><span class="u">원</span></div></div>
+  <div class="fld"><label for="ord">월 통상임금 (선택)</label><div class="in"><input id="ord" inputmode="numeric" data-money value=""><span class="u">원</span></div>
+    <div class="hint">평균임금이 통상임금보다 적으면 통상임금으로 계산합니다. 주 40시간 기준으로 1일 통상임금을 구합니다.</div></div>
+</div>
+<div class="btns"><button class="btn" type="submit">퇴직금 계산하기</button><button class="btn ghost" type="reset" data-reset>초기화</button></div>
+</form>
+<div class="result" id="res"></div>
+</section>
+<div class="basis"><strong>계산 기준</strong> <span class="upd">2026-11-23 확인</span><ul><li>근로자퇴직급여 보장법 제8조: 계속근로기간 1년에 대해 30일분 이상의 평균임금</li><li>근로기준법 제2조: 평균임금 = 산정 사유 발생일 이전 3개월 임금 총액 ÷ 그 기간의 총일수</li><li>상여금·연차수당은 최근 1년 지급액의 3/12을 3개월 임금에 더함 (고용노동부 해석)</li><li>퇴직소득세: 근속연수공제·환산급여공제 후 기본세율 × 근속연수 ÷ 12, 지방소득세 10%</li><li>근거 법령: <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법/제8조" rel="nofollow noopener" target="_blank">근로자퇴직급여 보장법 제8조</a> · <a href="https://www.law.go.kr/법령/근로기준법/제2조" rel="nofollow noopener" target="_blank">근로기준법 제2조(평균임금)</a> · <a href="https://www.law.go.kr/법령/근로기준법/제36조" rel="nofollow noopener" target="_blank">근로기준법 제36조(14일 지급)</a> · <a href="https://www.law.go.kr/법령/소득세법/제48조" rel="nofollow noopener" target="_blank">소득세법 제48조(퇴직소득공제)</a></li></ul></div>
+<div class="ad-slot" data-slot="1"></div>
+<article class="guide">
+<h2>퇴직금은 누가 받을 수 있나요</h2>
+<p>퇴직금은 한 사업장에서 1년 이상 계속 근무하고 4주 평균 주 15시간 이상 일한 근로자가 퇴직할 때 받는 돈입니다. 정규직뿐 아니라 계약직, 아르바이트, 일용직도 이 조건을 채우면 받을 수 있으며, 회사 규모와 관계없이 근로자를 1명 이상 고용한 모든 사업장에 적용됩니다. 회사는 퇴직일로부터 14일 안에 퇴직금을 지급해야 하고, 당사자가 합의하면 지급 기일을 늦출 수 있습니다.</p>
+<p>법정 퇴직금은 근로자퇴직급여 보장법에 따라 계속근로기간 1년마다 30일분의 평균임금으로 정해집니다. 회사가 퇴직연금(DB형·DC형)에 가입했다면 지급 방식이 달라질 수 있습니다. DB형은 이 계산기와 같은 방식으로 계산한 금액을 받고, DC형은 매년 적립된 금액과 운용 수익을 받습니다.</p>
+<h2>퇴직금 계산 공식</h2>
+<p>퇴직금은 1일 평균임금에 30일을 곱하고, 다시 재직일수를 365로 나눈 비율을 곱해 계산합니다. 1일 평균임금은 퇴직일 전 3개월 동안 받은 임금 총액을 그 3개월의 달력상 일수(89일~92일)로 나눈 금액입니다. 예를 들어 퇴직 전 3개월 동안 1,050만 원을 받았고 그 기간이 92일이라면 1일 평균임금은 약 114,130원이 되고, 4년 동안 근무했다면 퇴직금은 약 1,370만 원입니다.</p>
+<div class="tbl"><table><thead><tr><th>구분</th><th>계산 방법</th></tr></thead><tbody><tr><td>1일 평균임금</td><td>(3개월 임금 총액 + 상여금×3/12 + 연차수당×3/12) ÷ 3개월 일수</td></tr><tr><td>퇴직금</td><td>1일 평균임금 × 30일 × 재직일수 ÷ 365</td></tr><tr><td>재직일수</td><td>입사일부터 마지막 근무일까지 (퇴직일 전날까지)</td></tr></tbody></table></div>
+<p>여기서 퇴직일은 마지막으로 근무한 날의 다음 날입니다. 11월 30일까지 일했다면 퇴직일은 12월 1일이 됩니다. 계산기에 퇴직일을 넣을 때 이 점을 주의하면 하루 차이로 생기는 오차를 줄일 수 있습니다.</p>
+<h2>월급·근속연수별 퇴직금 어림표</h2>
+<p>아래 표는 매달 같은 월급을 받았다고 보고 1일 평균임금을 월급 × 12 ÷ 365로 잡아 계산한 어림값입니다. 실제 금액은 퇴직 전 3개월의 일수와 상여금, 수당에 따라 조금씩 달라지므로 정확한 금액은 위 계산기로 확인하세요. 대략 '월급 × 근속연수'에 조금 못 미치는 금액이 법정 퇴직금이라고 기억하면 됩니다.</p>
+<div class="tbl"><table><thead><tr><th>월급(세전)</th><th>1년</th><th>3년</th><th>5년</th><th>10년</th><th>20년</th></tr></thead><tbody><tr><td>250만 원</td><td>2,465,753원</td><td>7,397,260원</td><td>12,328,767원</td><td>24,657,534원</td><td>49,315,068원</td></tr><tr><td>300만 원</td><td>2,958,904원</td><td>8,876,712원</td><td>14,794,521원</td><td>29,589,041원</td><td>59,178,082원</td></tr><tr><td>400만 원</td><td>3,945,205원</td><td>11,835,616원</td><td>19,726,027원</td><td>39,452,055원</td><td>78,904,110원</td></tr><tr><td>500만 원</td><td>4,931,507원</td><td>14,794,521원</td><td>24,657,534원</td><td>49,315,068원</td><td>98,630,137원</td></tr></tbody></table></div>
+<h2>퇴직금별 퇴직소득세 어림표</h2>
+<p>퇴직소득세는 퇴직금에서 근속연수공제를 뺀 뒤 1년치로 환산하고, 다시 환산급여공제를 빼서 세율을 매긴 다음 근속연수만큼 나눠 계산합니다. 오래 일할수록 공제가 커져 같은 퇴직금이라도 세금이 크게 줄어듭니다. 아래 표는 지방소득세를 포함한 금액입니다.</p>
+<div class="tbl"><table><thead><tr><th>퇴직금</th><th>근속 5년</th><th>근속 10년</th><th>근속 20년</th></tr></thead><tbody><tr><td>1,000만 원</td><td>44,000원</td><td>0원</td><td>0원</td></tr><tr><td>3,000만 원</td><td>852,500원</td><td>220,000원</td><td>0원</td></tr><tr><td>5,000만 원</td><td>2,358,120원</td><td>748,000원</td><td>0원</td></tr><tr><td>1억 원</td><td>10,360,620원</td><td>4,262,500원</td><td>1,232,000원</td></tr></tbody></table></div>
+<h2>상여금과 연차수당은 어떻게 넣나요</h2>
+<p>정기적으로 받는 상여금은 평균임금에 포함됩니다. 다만 상여금은 받는 달이 정해져 있어 퇴직 전 3개월에 몰리거나 빠질 수 있으므로, 최근 1년 동안 받은 상여금 합계의 3/12을 3개월 임금에 더합니다. 전년도에 쓰지 못한 연차휴가로 받은 연차수당도 같은 방식으로 3/12을 더합니다. 퇴직하면서 정산받는 미사용 연차수당은 퇴직 시점에 생긴 금액이라 평균임금에 넣지 않습니다.</p>
+<p>평균임금이 통상임금보다 적게 나오는 경우에는 통상임금을 평균임금으로 봅니다. 휴직이나 산재 요양 기간이 퇴직 전 3개월에 끼어 있다면 그 기간과 임금을 빼고 계산하는 등 예외가 있으므로 이런 경우에는 회사 인사 담당자나 고용노동부 상담센터(국번 없이 1350)에 확인하는 것이 좋습니다.</p>
+<p>퇴직하기 전에 퇴직금을 미리 받는 중간정산은 아무 때나 할 수 없습니다. 근로자퇴직급여 보장법 시행령은 무주택자가 본인 명의로 집을 사는 경우, 무주택자가 전세 보증금을 내야 하는 경우(같은 사업장에서 1회), 본인이나 가족이 6개월 이상 요양해 의료비를 부담하는 경우, 개인회생이나 파산 선고를 받은 경우처럼 법에서 정한 사유가 있을 때만 중간정산을 허용합니다. 중간정산을 받으면 그 시점부터 재직기간을 새로 계산하므로 나중에 받을 퇴직금이 그만큼 줄어든다는 점도 기억해 두세요.</p>
+<p class="note">퇴직금에는 퇴직소득세가 붙지만 근속연수공제와 환산급여공제가 커서 일반 급여보다 세율이 훨씬 낮습니다. 개인형 퇴직연금(IRP) 계좌로 받으면 퇴직소득세를 바로 내지 않고 연금으로 나눠 받을 때 30~40% 줄여 낼 수 있습니다.</p>
+</article>
+<div class="ad-slot" data-slot="3"></div>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>1년에서 며칠 모자라면 퇴직금을 못 받나요?</summary><p>네. 계속근로기간이 1년 미만이면 법정 퇴직금 지급 의무가 없습니다. 입사일부터 마지막 근무일까지가 365일 이상인지 확인하세요.</p></details><details><summary>수습 기간도 근무 기간에 들어가나요?</summary><p>들어갑니다. 수습 기간도 근로계약 기간이므로 재직일수에 포함됩니다.</p></details><details><summary>퇴직금을 늦게 주면 어떻게 하나요?</summary><p>퇴직일로부터 14일이 지나도 지급하지 않으면 고용노동부에 임금체불 진정을 낼 수 있고, 연 20%의 지연이자를 청구할 수 있습니다.</p></details></section>
+<section class="related"><h2>관련 비용 정리</h2><div class="pgrid"><a class="pcard" href="/annual-leave-pay-300/"><span class="pc-img"><img src="/images/annual-leave-pay-300/01.jpg" alt="연차수당 계산" loading="lazy"></span><span class="pc-body"><span class="card-cat">월급·세금</span><strong>연차수당 계산 월급 300만 원이면 하루 11만 4,833원? 남은 연차 5·10·15일 금액표</strong><span class="card-desc">연차수당 계산은 월 통상임금을 209시간으로 나눠 8시간을 곱한 1일 통상임금에 남은 연차 일수를 곱합니다. 월급 300만 원…</span></span></a><a class="pcard" href="/net-300-required-salary/"><span class="pc-img"><img src="/images/net-300-required-salary/01.jpg" alt="세후 300 연봉" loading="lazy"></span><span class="pc-body"><span class="card-cat">월급·세금</span><strong>세후 300 연봉 4,137만 원이면 될까? 세후 200~600 받는 데 필요한 연봉 역산표</strong><span class="card-desc">세후 300 연봉은 퇴직금 별도·식대 20만 원 비과세·1인 가구 기준 약 4,137만 원입니다. 2026년 4대보험 요율로 …</span></span></a><a class="pcard" href="/daily-worker-severance-pay/"><span class="pc-img"><img src="/images/daily-worker-severance-pay/01.jpg" alt="일용직 퇴직금" loading="lazy"></span><span class="pc-body"><span class="card-cat">월급·세금</span><strong>일용직 퇴직금 일당 15만 원·월 15일이면 220만 원? 근무일수별 계산표</strong><span class="card-desc">일용직 퇴직금은 1년 이상, 주 15시간 이상 일했다면 받을 수 있습니다. 일당 13만~18만 원, 월 10~20일 근무 기준…</span></span></a></div></section>
+<section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="grid"><a class="card" href="/salary-net-pay/"><span class="card-ico">💰</span>
+<span class="card-cat">급여·근로</span><strong>연봉 실수령액 계산기</strong><span class="card-desc">2026년 4대보험 요율로 월 실수령액 계산</span></a><a class="card" href="/weekly-holiday-pay/"><span class="card-ico">🗓️</span>
+<span class="card-cat">급여·근로</span><strong>주휴수당 계산기</strong><span class="card-desc">알바·단시간 근로 주휴수당과 월급 계산</span></a><a class="card" href="/unemployment-benefit/"><span class="card-ico">🛟</span>
+<span class="card-cat">급여·근로</span><strong>실업급여 계산기</strong><span class="card-desc">2026년 상한 68,100원 기준 구직급여 계산</span></a><a class="card" href="/annual-leave/"><span class="card-ico">🌴</span>
+<span class="card-cat">급여·근로</span><strong>연차 계산기</strong><span class="card-desc">입사일 기준 연차 일수와 미사용 연차수당</span></a></div></section>
+</main><script src="/assets/common.js"></script><script src="/assets/calc/severance-pay.js"></script>
+<footer class="foot"><div class="wrap">
+<p class="foot-links"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="https://saenghwal-note.com">생활노트</a></p>
+<p class="foot-note">이 사이트의 비용과 계산 결과는 공개된 법령·고시·공식 자료와 직접 조사한 가격으로 만든 참고용 정보입니다. 실제 금액은 지역, 업체, 개인 상황에 따라 달라질 수 있습니다.</p>
+<p class="foot-note">© 2026 하우머치노트</p></div></footer>
+<script>try{var hit=JSON.stringify({p:location.pathname,r:document.referrer});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',hit)))fetch('/api/hit',{method:'POST',body:hit,keepalive:true});}catch(e){}</script>
+</body></html>

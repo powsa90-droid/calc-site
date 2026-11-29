@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산 중개수수료 계산기 (복비 계산, 매매·전세·월세) | 하우머치노트</title>
+<meta name="description" content="부동산 중개수수료(복비) 계산기입니다. 매매가나 보증금, 월세를 넣으면 2021년 개정 중개보수 상한요율과 한도액을 적용한 중개수수료와 부가세 포함 금액을 바로 계산합니다.">
+<link rel="canonical" href="https://howmuchnote.com/brokerage-fee/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="하우머치노트">
+<meta property="og:title" content="부동산 중개수수료 계산기 (복비 계산, 매매·전세·월세) | 하우머치노트"><meta property="og:description" content="부동산 중개수수료(복비) 계산기입니다. 매매가나 보증금, 월세를 넣으면 2021년 개정 중개보수 상한요율과 한도액을 적용한 중개수수료와 부가세 포함 금액을 바로 계산합니다.">
+<meta property="og:url" content="https://howmuchnote.com/brokerage-fee/"><meta property="og:image" content="https://howmuchnote.com/assets/og.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#0d223a">
+<link rel="alternate" type="application/rss+xml" title="하우머치노트" href="https://howmuchnote.com/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "부동산 중개수수료 계산기 (복비 계산, 매매·전세·월세)", "url": "https://howmuchnote.com/brokerage-fee/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "description": "부동산 중개수수료(복비) 계산기입니다. 매매가나 보증금, 월세를 넣으면 2021년 개정 중개보수 상한요율과 한도액을 적용한 중개수수료와 부가세 포함 금액을 바로 계산합니다.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "dateModified": "2026-11-23"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하우머치노트", "item": "https://howmuchnote.com/"}, {"@type": "ListItem", "position": 2, "name": "부동산·주거", "item": "https://howmuchnote.com/realestate/"}, {"@type": "ListItem", "position": 3, "name": "부동산 중개수수료 계산기", "item": "https://howmuchnote.com/brokerage-fee/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "중개수수료는 언제 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "법에 정한 시기는 없고 보통 잔금을 치르는 날 냅니다. 계약서에 지급 시기를 적어 두는 것이 좋습니다."}}, {"@type": "Question", "name": "계약이 취소되면 수수료를 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "중개사의 고의나 과실 없이 당사자 사정으로 계약이 해제됐다면 중개보수를 청구할 수 있다는 판례가 있습니다. 다만 금액은 협의로 조정되는 경우가 많습니다."}}, {"@type": "Question", "name": "원룸도 같은 요율인가요?", "acceptedAnswer": {"@type": "Answer", "text": "주택으로 등록된 원룸은 주택 요율, 전용 85㎡ 이하에 부엌·화장실을 갖춘 오피스텔은 매매 0.5%, 임대차 0.4%가 적용됩니다."}}]}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8595603453269921" crossorigin="anonymous"></script><meta name="naver-site-verification" content="9372588af8ea4c3378bd137db16d7f29e2550924" /><meta name="p:domain_verify" content="a77cabe2ac59b50ce2cbe1a590c44730"/>
+</head><body>
+<header class="top"><div class="wrap top-in">
+<a class="logo" href="/"><span class="logo-mark">₩</span>하우머치노트</a>
+<nav class="cats"><a href="/family/">결혼·가족</a><a href="/home/">집·이사</a><a href="/money/">월급·세금</a><a href="/living/">생활·소비</a><a href="/study/">교육·자격증</a><a href="/calculators/" class="nav-calc on">계산기</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="/">홈</a> › <a href="/calculators/">계산기</a> › <a href="/realestate/">부동산·주거</a></p>
+<h1>부동산 중개수수료 계산기 (복비 계산, 매매·전세·월세)</h1>
+<p class="lead">매매가 또는 전세·월세 보증금을 넣으면 법정 상한요율로 계산한 중개수수료를 보여 줍니다. 월세 환산과 오피스텔 요율, 부가세까지 반영합니다.</p>
+<section class="calc" id="calc"><form id="calcForm" autocomplete="off">
+<div class="row">
+  <div class="fld" style="grid-column:1/-1"><label>거래 종류</label>
+    <div class="seg"><label><input type="radio" name="kind" value="sale" checked><span>매매</span></label><label><input type="radio" name="kind" value="jeonse"><span>전세</span></label><label><input type="radio" name="kind" value="wolse"><span>월세</span></label></div></div>
+  <div class="fld" style="grid-column:1/-1"><label>매물 종류</label>
+    <div class="seg"><label><input type="radio" name="prop" value="house" checked><span>주택·아파트</span></label><label><input type="radio" name="prop" value="officetel"><span>주거용 오피스텔 (85㎡ 이하)</span></label><label><input type="radio" name="prop" value="etc"><span>상가·토지 등</span></label></div></div>
+  <div class="fld"><label for="amt" id="amtL">매매가</label><div class="in"><input id="amt" inputmode="numeric" data-money value="500,000,000"><span class="u">원</span></div></div>
+  <div class="fld" id="rentBox" style="display:none"><label for="rent">월세</label><div class="in"><input id="rent" inputmode="numeric" data-money value="700,000"><span class="u">원</span></div></div>
+  <div class="fld"><label>부가가치세</label>
+    <div class="seg"><label><input type="radio" name="vat" value="0.1" checked><span>일반과세 10%</span></label><label><input type="radio" name="vat" value="0.04"><span>간이과세 4%</span></label><label><input type="radio" name="vat" value="0"><span>별도 없음</span></label></div></div>
+</div>
+<div class="btns"><button class="btn" type="submit">중개수수료 계산하기</button><button class="btn ghost" type="reset" data-reset>초기화</button></div>
+</form>
+<div class="result" id="res"></div>
+</section>
+<div class="basis"><strong>계산 기준</strong> <span class="upd">2026-11-23 확인</span><ul><li>공인중개사법 시행규칙 제20조, 서울특별시·경기도 주택 중개보수 등에 관한 조례 별표1</li><li>주택 매매: 5천만 원 미만 0.6%(한도 25만) · 2억 미만 0.5%(80만) · 9억 미만 0.4% · 12억 미만 0.5% · 15억 미만 0.6% · 15억 이상 0.7%</li><li>주택 임대차: 5천만 원 미만 0.5%(20만) · 1억 미만 0.4%(30만) · 6억 미만 0.3% · 12억 미만 0.4% · 15억 미만 0.5% · 15억 이상 0.6%</li><li>주거용 오피스텔(85㎡ 이하): 매매 0.5%, 임대차 0.4% / 그 외: 0.9% 이내 협의</li><li>근거 법령: <a href="https://www.law.go.kr/법령/공인중개사법/제32조" rel="nofollow noopener" target="_blank">공인중개사법 제32조(중개보수)</a> · <a href="https://www.law.go.kr/법령/공인중개사법시행규칙/제20조" rel="nofollow noopener" target="_blank">공인중개사법 시행규칙 제20조</a></li></ul></div>
+<div class="ad-slot" data-slot="1"></div>
+<article class="guide">
+<h2>중개수수료는 상한선입니다</h2>
+<p>부동산 중개수수료의 법정 이름은 중개보수이고 흔히 복비라고 부릅니다. 법에 정해진 요율은 받아야 하는 고정 금액이 아니라 받을 수 있는 최대치인 상한요율입니다. 그래서 계약 전에 중개사와 협의해 상한보다 낮게 정할 수 있고, 상한을 넘겨 받는 것은 공인중개사법 위반입니다. 중개보수는 거래 당사자 양쪽이 각각 내므로, 매매라면 매도인과 매수인이, 임대차라면 임대인과 임차인이 각자 계산된 금액을 냅니다.</p>
+<p>주택 중개보수 요율은 2021년 10월 개정으로 고가 주택 구간이 세분화되면서 크게 낮아졌습니다. 시·도 조례로 정하지만 현재 서울과 경기도를 비롯한 대부분의 지역이 같은 요율표를 쓰고 있습니다. 주거용 오피스텔은 별도 요율이 있고, 상가나 토지는 0.9% 이내에서 협의합니다.</p>
+<h2>주택 중개보수 요율표</h2>
+<div class="tbl"><table><thead><tr><th>거래금액</th><th>매매 상한요율 (한도)</th><th>임대차 상한요율 (한도)</th></tr></thead><tbody><tr><td>5천만 원 미만</td><td>0.6% (25만 원)</td><td>0.5% (20만 원)</td></tr><tr><td>5천만~1억 원 미만</td><td>0.5% (80만 원)</td><td>0.4% (30만 원)</td></tr><tr><td>1억~2억 원 미만</td><td>0.5% (80만 원)</td><td>0.3%</td></tr><tr><td>2억~6억 원 미만</td><td>0.4%</td><td>0.3%</td></tr><tr><td>6억~9억 원 미만</td><td>0.4%</td><td>0.4%</td></tr><tr><td>9억~12억 원 미만</td><td>0.5%</td><td>0.4%</td></tr><tr><td>12억~15억 원 미만</td><td>0.6%</td><td>0.5%</td></tr><tr><td>15억 원 이상</td><td>0.7%</td><td>0.6%</td></tr></tbody></table></div>
+<h2>월세 중개수수료 계산법</h2>
+<p>월세는 보증금에 월세의 100배를 더한 금액을 거래금액으로 봅니다. 보증금 1,000만 원에 월세 70만 원이라면 1,000만 원 + 7,000만 원 = 8,000만 원이 거래금액이 되고, 0.4% 요율로 32만 원이지만 한도액 30만 원이 적용됩니다. 이렇게 계산한 거래금액이 5천만 원보다 적으면 월세에 100 대신 70을 곱해 다시 계산합니다.</p>
+<p>예를 들어 5억 원 아파트를 매매하면 0.4%인 200만 원이 상한이고, 중개사가 일반과세자라면 부가가치세 10%를 더해 220만 원까지 낼 수 있습니다. 같은 집을 전세 3억 원에 계약하면 0.3%인 90만 원이 상한입니다. 계약서를 쓰기 전에 중개보수를 얼마로 할지 미리 합의하고 영수증을 받아 두세요.</p>
+<p>중개보수와 별도로 중개사가 실비를 청구할 수 있는데, 이는 권리관계 확인이나 계약금 등의 반환 채무 이행 보장에 드는 비용으로 시·도 조례가 정한 범위 안에서만 받을 수 있습니다. 중개 대상물 확인·설명서와 공제증서를 꼭 받아 두세요.</p>
+<p class="note">부가가치세는 중개사무소가 일반과세자면 10%, 간이과세자면 업종별 부가가치율에 따라 4% 안팎이 붙습니다. 사업자등록증의 과세 유형을 확인하세요.</p>
+</article>
+<div class="ad-slot" data-slot="3"></div>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>중개수수료는 언제 내나요?</summary><p>법에 정한 시기는 없고 보통 잔금을 치르는 날 냅니다. 계약서에 지급 시기를 적어 두는 것이 좋습니다.</p></details><details><summary>계약이 취소되면 수수료를 내야 하나요?</summary><p>중개사의 고의나 과실 없이 당사자 사정으로 계약이 해제됐다면 중개보수를 청구할 수 있다는 판례가 있습니다. 다만 금액은 협의로 조정되는 경우가 많습니다.</p></details><details><summary>원룸도 같은 요율인가요?</summary><p>주택으로 등록된 원룸은 주택 요율, 전용 85㎡ 이하에 부엌·화장실을 갖춘 오피스텔은 매매 0.5%, 임대차 0.4%가 적용됩니다.</p></details></section>
+<section class="related"><h2>관련 비용 정리</h2><div class="pgrid"><a class="pcard" href="/one-room-moving-cost/"><span class="pc-img"><img src="/images/one-room-moving-cost/01.jpg" alt="원룸 이사 비용" loading="lazy"></span><span class="pc-body"><span class="card-cat">집·이사</span><strong>원룸 이사 비용 반포장 27만 원? 중개수수료까지 더한 총예산 23만~100만 원 계산</strong><span class="card-desc">원룸 이사 비용을 이사 플랫폼 3곳의 1톤 기준 안내가로 비교하고, 보증금·월세별 중개수수료를 직접 계산해 더했습니다. 용달·…</span></span></a><a class="pcard" href="/wallpaper-cost-24pyeong/"><span class="pc-img"><img src="/images/wallpaper-cost-24pyeong/01.jpg" alt="24평 도배 비용" loading="lazy"></span><span class="pc-body"><span class="card-cat">집·이사</span><strong>24평 도배 비용 합지 90만·실크 170만 원? 평형별 벽지 롤 수와 예산 계산</strong><span class="card-desc">24평 도배 비용은 합지 약 90만~150만 원, 실크 약 170만~230만 원 선입니다. 평형별 도배 면적과 필요한 실크벽지…</span></span></a><a class="pcard" href="/aircon-relocation-cost/"><span class="pc-img"><img src="/images/aircon-relocation-cost/01.jpg" alt="에어컨 이전 설치 비용" loading="lazy"></span><span class="pc-body"><span class="card-cat">생활·소비</span><strong>에어컨 이전 설치 비용 스탠드 31만·벽걸이 19만 원? 삼성·LG 공식 요금 비교</strong><span class="card-desc">에어컨 이전 설치 비용을 삼성케어플러스와 LG 베스트케어 공식 단가표로 비교했습니다. 벽걸이·스탠드·2in1 기본 요금과 배관…</span></span></a></div></section>
+<section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="grid"><a class="card" href="/jeonse-wolse-conversion/"><span class="card-ico">🏠</span>
+<span class="card-cat">부동산·주거</span><strong>전월세 전환 계산기</strong><span class="card-desc">법정 전환율 5.0%로 전세↔월세 환산</span></a><a class="card" href="/acquisition-tax/"><span class="card-ico">🏢</span>
+<span class="card-cat">부동산·주거</span><strong>취득세 계산기</strong><span class="card-desc">주택 매매 취득세·지방교육세·농특세 계산</span></a><a class="card" href="/subscription-score/"><span class="card-ico">📋</span>
+<span class="card-cat">부동산·주거</span><strong>청약 가점 계산기</strong><span class="card-desc">무주택기간·부양가족·통장 가입기간 84점 계산</span></a><a class="card" href="/salary-net-pay/"><span class="card-ico">💰</span>
+<span class="card-cat">급여·근로</span><strong>연봉 실수령액 계산기</strong><span class="card-desc">2026년 4대보험 요율로 월 실수령액 계산</span></a></div></section>
+</main><script src="/assets/common.js"></script><script src="/assets/calc/brokerage-fee.js"></script>
+<footer class="foot"><div class="wrap">
+<p class="foot-links"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="https://saenghwal-note.com">생활노트</a></p>
+<p class="foot-note">이 사이트의 비용과 계산 결과는 공개된 법령·고시·공식 자료와 직접 조사한 가격으로 만든 참고용 정보입니다. 실제 금액은 지역, 업체, 개인 상황에 따라 달라질 수 있습니다.</p>
+<p class="foot-note">© 2026 하우머치노트</p></div></footer>
+<script>try{var hit=JSON.stringify({p:location.pathname,r:document.referrer});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',hit)))fetch('/api/hit',{method:'POST',body:hit,keepalive:true});}catch(e){}</script>
+</body></html>

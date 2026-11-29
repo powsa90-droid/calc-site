@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연차 계산기 (입사일 기준 연차 일수·미사용 연차수당) | 하우머치노트</title>
+<meta name="description" content="연차 계산기입니다. 입사일을 넣으면 근로기준법 기준으로 지금 생긴 연차 일수와 근속연수별 연차, 못 쓴 연차에 대한 미사용 연차수당을 바로 계산합니다.">
+<link rel="canonical" href="https://howmuchnote.com/annual-leave/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="하우머치노트">
+<meta property="og:title" content="연차 계산기 (입사일 기준 연차 일수·미사용 연차수당) | 하우머치노트"><meta property="og:description" content="연차 계산기입니다. 입사일을 넣으면 근로기준법 기준으로 지금 생긴 연차 일수와 근속연수별 연차, 못 쓴 연차에 대한 미사용 연차수당을 바로 계산합니다.">
+<meta property="og:url" content="https://howmuchnote.com/annual-leave/"><meta property="og:image" content="https://howmuchnote.com/assets/og.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#0d223a">
+<link rel="alternate" type="application/rss+xml" title="하우머치노트" href="https://howmuchnote.com/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "연차 계산기 (입사일 기준 연차 일수·미사용 연차수당)", "url": "https://howmuchnote.com/annual-leave/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "description": "연차 계산기입니다. 입사일을 넣으면 근로기준법 기준으로 지금 생긴 연차 일수와 근속연수별 연차, 못 쓴 연차에 대한 미사용 연차수당을 바로 계산합니다.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "dateModified": "2026-11-23"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하우머치노트", "item": "https://howmuchnote.com/"}, {"@type": "ListItem", "position": 2, "name": "급여·근로", "item": "https://howmuchnote.com/salary/"}, {"@type": "ListItem", "position": 3, "name": "연차 계산기", "item": "https://howmuchnote.com/annual-leave/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "입사 1년 차에 연차는 모두 며칠인가요?", "acceptedAnswer": {"@type": "Answer", "text": "첫해 매월 개근해 생기는 11일과 1년이 되는 날 생기는 15일을 합쳐 입사 후 2년 동안 26일을 쓸 수 있습니다."}}, {"@type": "Question", "name": "퇴사하면 남은 연차는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴사일까지 쓰지 못한 연차는 미사용 연차수당으로 정산받습니다. 퇴직금의 평균임금에는 전년도에 생긴 미사용 연차수당만 반영됩니다."}}, {"@type": "Question", "name": "파트타이머도 연차가 생기나요?", "acceptedAnswer": {"@type": "Answer", "text": "1주 15시간 이상 근무하면 생깁니다. 다만 근무시간에 비례해 통상 근로자의 연차 시간 × (단시간 근로자 소정근로시간 ÷ 통상 근로자 소정근로시간)으로 계산합니다."}}]}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8595603453269921" crossorigin="anonymous"></script><meta name="naver-site-verification" content="9372588af8ea4c3378bd137db16d7f29e2550924" /><meta name="p:domain_verify" content="a77cabe2ac59b50ce2cbe1a590c44730"/>
+</head><body>
+<header class="top"><div class="wrap top-in">
+<a class="logo" href="/"><span class="logo-mark">₩</span>하우머치노트</a>
+<nav class="cats"><a href="/family/">결혼·가족</a><a href="/home/">집·이사</a><a href="/money/">월급·세금</a><a href="/living/">생활·소비</a><a href="/study/">교육·자격증</a><a href="/calculators/" class="nav-calc on">계산기</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="/">홈</a> › <a href="/calculators/">계산기</a> › <a href="/salary/">급여·근로</a></p>
+<h1>연차 계산기 (입사일 기준 연차 일수·미사용 연차수당)</h1>
+<p class="lead">입사일만 넣으면 지금까지 생긴 연차와 앞으로 받을 연차 일수를 계산합니다. 시급과 못 쓴 일수를 넣으면 미사용 연차수당도 함께 나옵니다.</p>
+<section class="calc" id="calc"><form id="calcForm" autocomplete="off">
+<div class="row">
+  <div class="fld"><label for="start">입사일</label><div class="in"><input id="start" type="date" value="2023-03-02"></div></div>
+  <div class="fld"><label for="base">기준일</label><div class="in"><input id="base" type="date"></div>
+    <div class="hint">비워 두면 오늘 날짜로 계산합니다.</div></div>
+  <div class="fld"><label for="wage">시급 (통상임금)</label><div class="in"><input id="wage" inputmode="numeric" data-money value="12,000"><span class="u">원</span></div>
+    <div class="hint">월급제는 월 통상임금 ÷ 209로 구합니다.</div></div>
+  <div class="fld"><label for="hrs">1일 소정근로시간</label><div class="in"><input id="hrs" inputmode="decimal" value="8"><span class="u">시간</span></div></div>
+  <div class="fld"><label for="unused">못 쓴 연차 일수</label><div class="in"><input id="unused" inputmode="decimal" value="5"><span class="u">일</span></div></div>
+</div>
+<div class="btns"><button class="btn" type="submit">연차 계산하기</button><button class="btn ghost" type="reset" data-reset>초기화</button></div>
+</form>
+<div class="result" id="res"></div>
+</section>
+<div class="basis"><strong>계산 기준</strong> <span class="upd">2026-11-23 확인</span><ul><li>근로기준법 제60조 제2항: 1년 미만 또는 1년간 80% 미만 출근 시 1개월 개근마다 1일</li><li>근로기준법 제60조 제1항·제4항: 1년간 80% 이상 출근 시 15일, 3년 이상 근속 시 최초 1년을 넘는 2년마다 1일 가산, 한도 25일</li><li>미사용 연차수당 = 1일 통상임금 × 미사용 일수</li><li>근거 법령: <a href="https://www.law.go.kr/법령/근로기준법/제60조" rel="nofollow noopener" target="_blank">근로기준법 제60조(연차 유급휴가)</a> · <a href="https://www.law.go.kr/법령/근로기준법/제61조" rel="nofollow noopener" target="_blank">근로기준법 제61조(사용 촉진)</a></li></ul></div>
+<div class="ad-slot" data-slot="1"></div>
+<article class="guide">
+<h2>연차는 언제 얼마나 생기나요</h2>
+<p>연차 유급휴가는 상시 근로자 5명 이상 사업장에서 일하는 근로자가 받을 수 있는 유급휴가입니다. 입사 첫해에는 한 달을 빠지지 않고 출근할 때마다 1일씩 연차가 생겨 1년 동안 최대 11일을 받습니다. 입사 1년이 되는 날 출근율이 80% 이상이면 15일이 새로 생기고, 근속 3년째부터는 2년마다 하루씩 늘어나 최대 25일까지 받을 수 있습니다.</p>
+<p>입사 첫해에 생긴 11일과 1년이 되는 날 생기는 15일은 서로 별개입니다. 2018년 법 개정 이후 첫해에 쓴 연차를 다음 해 15일에서 빼지 않으므로, 입사 후 2년 동안 모두 26일의 연차를 쓸 수 있습니다. 다만 1년 계약직은 계약이 끝나는 날까지 일하면 11일만 생기고, 1년을 넘겨 하루라도 더 근무해야 15일이 추가로 생긴다는 것이 대법원 판례와 고용노동부 해석입니다.</p>
+<h2>근속연수별 연차 일수</h2>
+<div class="tbl"><table><thead><tr><th>근속 기간</th><th>연차 일수</th><th>비고</th></tr></thead><tbody><tr><td>1년 미만</td><td>최대 11일</td><td>1개월 개근마다 1일</td></tr><tr><td>만 1년·2년</td><td>15일</td><td>출근율 80% 이상</td></tr><tr><td>만 3년·4년</td><td>16일</td><td>2년마다 1일 가산</td></tr><tr><td>만 5년·6년</td><td>17일</td><td></td></tr><tr><td>만 10년</td><td>19일</td><td></td></tr><tr><td>만 21년 이상</td><td>25일</td><td>법정 한도</td></tr></tbody></table></div>
+<h2>미사용 연차수당 계산법</h2>
+<p>연차는 생긴 날부터 1년 안에 써야 합니다. 1년 동안 쓰지 못한 연차는 소멸하지만, 회사가 연차 사용 촉진 절차를 제대로 거치지 않았다면 남은 일수만큼 돈으로 받을 수 있는데 이것이 미사용 연차수당입니다. 금액은 1일 통상임금에 못 쓴 일수를 곱해 계산합니다. 1일 통상임금은 시급에 1일 소정근로시간을 곱한 값이고, 월급제라면 월 통상임금을 209시간으로 나눈 시급에 8을 곱하면 됩니다.</p>
+<p>예를 들어 시급 12,000원, 하루 8시간 근무하는 사람이 연차 5일을 쓰지 못했다면 1일 통상임금 96,000원 × 5일 = 480,000원을 받습니다. 연차수당은 연차가 소멸한 다음 날 받을 권리가 생기며, 퇴사할 때 남은 연차도 모두 수당으로 정산해야 합니다.</p>
+<h2>연차 사용 촉진 제도</h2>
+<p>회사가 근로기준법 제61조에 따라 연차 소멸 6개월 전에 남은 일수를 알리고 사용 시기를 정해 달라고 서면으로 요청했는데도 근로자가 쓰지 않았다면, 회사는 미사용 연차수당을 주지 않아도 됩니다. 반대로 이 절차 없이 연차가 사라졌다면 수당을 청구할 수 있습니다. 회사가 회계연도(1월 1일) 기준으로 연차를 일괄 관리하는 경우에는 입사일 기준으로 계산한 일수보다 불리하지 않도록 퇴사 시 다시 정산해야 합니다.</p>
+<p>연차를 언제 쓸지는 근로자가 정하는 것이 원칙입니다. 회사는 근로자가 청구한 날에 휴가를 줘야 하고, 그날 쉬면 사업 운영에 막대한 지장이 있는 경우에만 시기를 바꿀 수 있습니다. 반차나 반반차처럼 시간 단위로 나눠 쓰는 방식은 법에 정해진 것은 아니지만 회사 규정이나 근로자와의 합의로 운영할 수 있습니다.</p>
+<p class="note">5인 미만 사업장에는 연차 유급휴가 규정이 적용되지 않습니다. 또 1주 소정근로시간이 15시간 미만인 초단시간 근로자도 연차가 생기지 않습니다.</p>
+</article>
+<div class="ad-slot" data-slot="3"></div>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>입사 1년 차에 연차는 모두 며칠인가요?</summary><p>첫해 매월 개근해 생기는 11일과 1년이 되는 날 생기는 15일을 합쳐 입사 후 2년 동안 26일을 쓸 수 있습니다.</p></details><details><summary>퇴사하면 남은 연차는 어떻게 되나요?</summary><p>퇴사일까지 쓰지 못한 연차는 미사용 연차수당으로 정산받습니다. 퇴직금의 평균임금에는 전년도에 생긴 미사용 연차수당만 반영됩니다.</p></details><details><summary>파트타이머도 연차가 생기나요?</summary><p>1주 15시간 이상 근무하면 생깁니다. 다만 근무시간에 비례해 통상 근로자의 연차 시간 × (단시간 근로자 소정근로시간 ÷ 통상 근로자 소정근로시간)으로 계산합니다.</p></details></section>
+<section class="related"><h2>관련 비용 정리</h2><div class="pgrid"><a class="pcard" href="/annual-leave-pay-300/"><span class="pc-img"><img src="/images/annual-leave-pay-300/01.jpg" alt="연차수당 계산" loading="lazy"></span><span class="pc-body"><span class="card-cat">월급·세금</span><strong>연차수당 계산 월급 300만 원이면 하루 11만 4,833원? 남은 연차 5·10·15일 금액표</strong><span class="card-desc">연차수당 계산은 월 통상임금을 209시간으로 나눠 8시간을 곱한 1일 통상임금에 남은 연차 일수를 곱합니다. 월급 300만 원…</span></span></a></div></section>
+<section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="grid"><a class="card" href="/salary-net-pay/"><span class="card-ico">💰</span>
+<span class="card-cat">급여·근로</span><strong>연봉 실수령액 계산기</strong><span class="card-desc">2026년 4대보험 요율로 월 실수령액 계산</span></a><a class="card" href="/severance-pay/"><span class="card-ico">🧾</span>
+<span class="card-cat">급여·근로</span><strong>퇴직금 계산기</strong><span class="card-desc">평균임금·퇴직소득세·세후 수령액 계산</span></a><a class="card" href="/weekly-holiday-pay/"><span class="card-ico">🗓️</span>
+<span class="card-cat">급여·근로</span><strong>주휴수당 계산기</strong><span class="card-desc">알바·단시간 근로 주휴수당과 월급 계산</span></a><a class="card" href="/unemployment-benefit/"><span class="card-ico">🛟</span>
+<span class="card-cat">급여·근로</span><strong>실업급여 계산기</strong><span class="card-desc">2026년 상한 68,100원 기준 구직급여 계산</span></a></div></section>
+</main><script src="/assets/common.js"></script><script src="/assets/calc/annual-leave.js"></script>
+<footer class="foot"><div class="wrap">
+<p class="foot-links"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="https://saenghwal-note.com">생활노트</a></p>
+<p class="foot-note">이 사이트의 비용과 계산 결과는 공개된 법령·고시·공식 자료와 직접 조사한 가격으로 만든 참고용 정보입니다. 실제 금액은 지역, 업체, 개인 상황에 따라 달라질 수 있습니다.</p>
+<p class="foot-note">© 2026 하우머치노트</p></div></footer>
+<script>try{var hit=JSON.stringify({p:location.pathname,r:document.referrer});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',hit)))fetch('/api/hit',{method:'POST',body:hit,keepalive:true});}catch(e){}</script>
+</body></html>
