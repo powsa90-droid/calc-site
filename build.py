@@ -10,7 +10,8 @@ data/posts/{slug}.json      비용 글
 src/images/{slug}/          글 이미지 (site/images로 복사)
 출력: site/
 """
-import json, glob, os, shutil, html, re
+import json, glob, os, shutil, html, re, hashlib
+from urllib.parse import quote
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +21,17 @@ D = cfg['domain'].rstrip('/')
 CATS = {c['id']: c for c in cfg['categories']}
 BCATS = {c['id']: c for c in cfg.get('blog_categories', [])}
 esc = html.escape
+_sjs = os.path.join(ROOT, 'src/assets/search.js')
+SEARCH_V = hashlib.md5(open(_sjs, 'rb').read()).hexdigest()[:8] if os.path.exists(_sjs) else '1'
+ICON_SEARCH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+SEARCH_PH = '예: 이사 비용, 퇴직금, 결혼식 비용'
+
+
+def search_form(cls='', ph=SEARCH_PH, input_id=''):
+    iid = f' id="{input_id}"' if input_id else ''
+    return (f'<form class="sform ac {cls}" action="/search/" method="get" role="search">'
+            f'<input{iid} name="q" type="search" placeholder="{esc(ph)}" aria-label="검색어">'
+            f'<button type="submit" aria-label="검색">{ICON_SEARCH}</button></form>')
 
 
 def load_calcs():
@@ -44,7 +56,13 @@ def nav(active=''):
     items += f'<a href="/calculators/" class="nav-calc{" on" if active in CATS or active == "calculators" else ""}">계산기</a>'
     return f'''<header class="top"><div class="wrap top-in">
 <a class="logo" href="/"><span class="logo-mark">₩</span>{esc(cfg["name"])}</a>
-<nav class="cats">{items}</nav></div></header>'''
+<nav class="cats">{items}</nav>
+<a class="search-btn" id="searchBtn" href="/search/" aria-label="검색 (단축키 /)">{ICON_SEARCH}</a></div></header>
+<div class="sx" id="sx" hidden><div class="sx-back" data-close></div>
+<div class="sx-panel" role="dialog" aria-label="사이트 검색"><div class="wrap">
+<div class="sx-head">{search_form('big ac-inline', '어떤 비용이 궁금하세요? 예: 이사 비용, 퇴직금')}
+<button class="sx-close" type="button" data-close aria-label="검색창 닫기">×</button></div>
+</div></div></div>'''
 
 
 def footer():
@@ -78,6 +96,7 @@ def page(title, desc, path, body, extra_head='', active='', og_type='website', o
 {body}
 {footer()}
 <script>try{{var hit=JSON.stringify({{p:location.pathname,r:document.referrer}});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',hit)))fetch('/api/hit',{{method:'POST',body:hit,keepalive:true}});}}catch(e){{}}</script>
+<script src="/assets/search.js?v={SEARCH_V}" defer></script>
 </body></html>'''
 
 
@@ -293,9 +312,13 @@ def build_home(calcs, posts):
         items = [c for c in calcs if c['category'] == cat['id']]
         if items:
             calc_secs += f'<h3 class="sub"><a href="/{cat["id"]}/">{esc(cat["name"])}</a></h3><div class="grid">{"".join(card(c) for c in items)}</div>'
+    pw = popular_words(posts, calcs)[:8]
+    pop = ('<span>많이 찾는 검색어</span>' + ''.join(f'<a href="/search/?q={quote(k)}">{esc(k)}</a>' for k in pw)) if pw else ''
     post_sec = f'<section class="home-sec"><h2>최신 비용 정리</h2><div class="pgrid">{latest}</div></section>' if posts else ''
     body = (f'<div class="hero"><div class="wrap"><h1>{esc(cfg["name"])}</h1><p>{esc(cfg["tagline"])}</p>'
-            f'<p class="hero-sub">공식 자료와 직접 계산한 숫자, 확인한 날짜를 함께 적습니다.</p></div></div>'
+            f'<p class="hero-sub">공식 자료와 직접 계산한 숫자, 확인한 날짜를 함께 적습니다.</p>'
+            f'<div class="hero-search">{search_form("big", "어떤 비용이 궁금하세요? " + SEARCH_PH)}'
+            f'<div class="pop-chips" id="popChips">{pop}</div></div></div></div>'
             f'<main class="wrap">{post_sec}{ad(1)}<section class="home-sec"><h2><a href="/calculators/">생활 계산기</a></h2>{calc_secs}</section></main>')
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": cfg['name'], "url": D + '/'}
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(
@@ -324,6 +347,79 @@ def build_cats(calcs):
         os.makedirs(os.path.join(SITE, cat['id']), exist_ok=True)
         open(os.path.join(SITE, cat['id'], 'index.html'), 'w', encoding='utf-8').write(
             page(f'{cat["name"]} 계산기 | {cfg["name"]}', cat['desc'], f'/{cat["id"]}/', body, active=cat['id']))
+
+
+def strip(t):
+    return re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', html.unescape(str(t)))).strip()
+
+
+def popular_words(posts, calcs):
+    """많이 찾는 검색어 기본값: config.popular_searches → 최신 글 키워드 → 계산기 이름. 실제 검색 기록이 쌓이면 /api/popular-searches가 앞에 붙는다."""
+    out = list(cfg.get('popular_searches') or [])
+    for w in [p['kw'] for p in posts[:6]] + [c['name'].replace(' 계산기', '') for c in calcs[:4]]:
+        if w not in out:
+            out.append(w)
+    return out[:10]
+
+
+def search_index(posts, calcs):
+    idx, words = [], {}
+
+    def add(w, wt):
+        w = re.sub(r'\s+', ' ', str(w)).strip(' ?·,!')
+        if 2 <= len(w) <= 30:
+            words[w] = max(words.get(w, 0), wt)
+    for p in posts:
+        heads = [strip(x[1]) for x in p['body'] if x[0] in ('H2', 'H3')]
+        text = [strip(x[1]) for x in p['body'] if x[0] in ('P', 'EM', 'EXP', 'NOTE')]
+        cat = BCATS.get(p['category'], {}).get('name', '')
+        idx.append({'y': 'post', 't': p['title'], 'k': p['kw'], 'd': p['desc'], 'c': cat, 'u': f'/{p["slug"]}/',
+                    'i': p['img_url'], 'dt': p['date'], 'h': heads, 'q': [f[0] for f in p.get('faq', [])],
+                    'g': p.get('tags', []), 'x': ' '.join(text)[:3000]})
+        add(p['kw'], 10)
+        for t in p.get('tags', []):
+            add(t, 8)
+        for part in re.split(r'[,?·:]', p['title']):
+            if not re.search(r'\d', part):
+                add(part, 6)
+        for h in heads:
+            add(h, 4)
+    for c in calcs:
+        g = c.get('guide', [])
+        heads = [strip(x[1]) for x in g if x[0] in ('H2', 'H3')]
+        text = [strip(c.get('lead', ''))] + [strip(x[1]) for x in g if x[0] in ('P', 'NOTE')]
+        idx.append({'y': 'calc', 't': c['name'], 'k': c['name'], 'd': c['short'] + '. ' + c['desc'], 'c': '계산기',
+                    'u': f'/{c["slug"]}/', 'i': '', 'ic': c.get('icon', '≡'), 'dt': '', 'h': heads,
+                    'q': [f[0] for f in c.get('faq', [])], 'g': [CATS[c['category']]['name']], 'x': ' '.join(text)[:3000]})
+        add(c['name'], 9)
+        add(c['name'].replace(' 계산기', ''), 9)
+        for h in heads:
+            add(h, 3)
+    for c in cfg.get('blog_categories', []):
+        add(c['name'] + ' 비용', 3)
+    for c in cfg['categories']:
+        add(c['name'] + ' 계산기', 3)
+    alltext = ' '.join(' '.join([i['t'], i['k'], i['d'], i['x']] + i['h'] + i['q']) for i in idx).replace(' ', '')
+    syn = [g for g in cfg.get('search_synonyms', []) if any(t.replace(' ', '') in alltext for t in g)]
+    for g in syn:
+        for t in g:
+            if t.replace(' ', '') in alltext:
+                add(t, 2)
+    return {'posts': idx, 'words': sorted(([w, v] for w, v in words.items()), key=lambda x: -x[1]),
+            'syn': syn, 'pop': popular_words([p for p in posts], calcs)}
+
+
+def build_search(posts, calcs):
+    body = (f'<main class="wrap"><section class="search-box"><h1>검색</h1>'
+            f'<p class="lead">비용 글 {len(posts)}개와 계산기 {len(calcs)}개를 제목·본문·자주 묻는 질문까지 한 번에 찾아 드립니다.</p>'
+            f'{search_form("big", SEARCH_PH, "q")}'
+            f'<p class="search-info" id="info">검색 중입니다…</p><div class="sr-rel" id="rel"></div></section>'
+            f'<div class="chips sr-tabs" id="tabs"></div><div class="sr-list" id="results"></div>'
+            f'<noscript><p class="sr-none">검색은 자바스크립트가 켜져 있어야 동작합니다. <a href="/">최신 글 보기</a></p></noscript></main>')
+    os.makedirs(os.path.join(SITE, 'search'), exist_ok=True)
+    open(os.path.join(SITE, 'search', 'index.html'), 'w', encoding='utf-8').write(
+        page(f'검색 | {cfg["name"]}', f'{cfg["name"]} 비용 글·계산기 검색', '/search/', body, '<meta name="robots" content="noindex,follow">\n'))
+    open(os.path.join(SITE, 'search.json'), 'w', encoding='utf-8').write(json.dumps(search_index(posts, calcs), ensure_ascii=False))
 
 
 OP = cfg.get('operator', {"name": cfg['name'], "role": cfg['name'] + " 운영자"})
@@ -399,7 +495,7 @@ def build_admin_titles(calcs, posts):
     rows = [{'u': f"/{p['slug']}/", 't': p['title'], 'dt': p['date']} for p in posts]
     rows += [{'u': f"/{c['slug']}/", 't': '계산기: ' + c['name']} for c in calcs]
     rows += [{'u': f"/{c['id']}/", 't': '카테고리: ' + c['name']} for c in cfg['categories'] + cfg.get('blog_categories', [])]
-    rows += [{'u': u, 't': t} for u, t in [('/', '메인 화면'), ('/calculators/', '계산기 모음'), ('/about/', '소개'), ('/contact/', '문의'), ('/privacy/', '개인정보처리방침')]]
+    rows += [{'u': u, 't': t} for u, t in [('/', '메인 화면'), ('/search/', '검색'), ('/calculators/', '계산기 모음'), ('/about/', '소개'), ('/contact/', '문의'), ('/privacy/', '개인정보처리방침')]]
     os.makedirs(os.path.join(SITE, 'admin'), exist_ok=True)
     json.dump(rows, open(os.path.join(SITE, 'admin', 'titles.json'), 'w'), ensure_ascii=False)
 
@@ -422,7 +518,7 @@ if __name__ == '__main__':
     copy_assets()
     calcs = load_calcs()
     posts = load_posts()
-    slugs = [c['slug'] for c in calcs] + [p['slug'] for p in posts] + [c['id'] for c in cfg['categories']] + [c['id'] for c in cfg.get('blog_categories', [])]
+    slugs = [c['slug'] for c in calcs] + [p['slug'] for p in posts] + [c['id'] for c in cfg['categories']] + [c['id'] for c in cfg.get('blog_categories', [])] + ['search', 'admin', 'api', 'assets', 'images']
     dup = {x for x in slugs if slugs.count(x) > 1}
     if dup:
         raise SystemExit(f'slug 중복: {dup}')
@@ -437,6 +533,7 @@ if __name__ == '__main__':
     build_cats(calcs)
     build_blog_cats(posts)
     build_static()
+    build_search(posts, calcs)
     build_feeds(calcs, posts)
     build_admin_titles(calcs, posts)
     print(f'built {len(calcs)} calculators, {len(posts)} posts')
