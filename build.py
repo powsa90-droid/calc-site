@@ -232,16 +232,44 @@ def post_checks(p):
     total = ' '.join(re.sub('<[^>]+>', '', str(x[1])) for x in body if x[0] in ('P', 'EM', 'EXP', 'NOTE', 'H2', 'H3', 'TABLE'))
     n_total = len(re.sub(r'\s', '', total))
     n_intro = len(re.sub(r'\s', '', intro))
-    kw = intro.count(p['kw'])
     tables = sum(1 for x in body if x[0] == 'TABLE')
     srcs = len(p.get('sources', []))
     faqs = len(p.get('faq', []))
     raw = ' '.join(str(x[1]) for x in body)
     links = len(re.findall(r'href="/[a-z0-9-]+/"', raw)) + sum(1 for x in body if x[0] == 'CALC')
-    ok = n_total >= 1700 and n_intro >= 500 and kw >= 4 and tables >= 1 and srcs >= 1 and faqs >= 5 and links >= 1
+    n_title = len(p['title'])
+    title_ok = 13 <= n_title <= 22 and p['kw'] in p['title']          # 제목 15~20자 내외, 키워드 포함
+    desc_ok = bool(re.search(r'\d', p.get('desc', '')))               # 메타 설명에 핵심 금액(숫자)
+    h2s = [x[1] for x in body if x[0] == 'H2']
+    qh2 = sum(1 for h in h2s if h.strip().endswith('?'))               # 질문형 소제목 수
+    ok = (n_total >= 1700 and n_intro >= 500 and tables >= 1 and srcs >= 1 and faqs >= 5 and links >= 1
+          and title_ok and desc_ok)
     rep = {w: raw.count(w) for w in REPEAT_WORDS if raw.count(w) > 2}
-    warn = f'  (반복 표현 {rep})' if rep else ''
-    print(f'POST {p["slug"]:34s} total {n_total:5d} intro {n_intro:4d} kw_in_intro {kw} tables {tables} sources {srcs} faq {faqs} inlinks {links} {"OK" if ok else "FAIL"}{warn}')
+    warns = []
+    if not title_ok:
+        warns.append(f'제목 {n_title}자(13~22자, 키워드 포함)')
+    if not desc_ok:
+        warns.append('메타 설명에 금액 없음')
+    if qh2 < 3:
+        warns.append(f'질문형 H2 {qh2}개(3개 이상 권장)')
+    if rep:
+        warns.append(f'반복 표현 {rep}')
+    warn = f'  ({", ".join(warns)})' if warns else ''
+    print(f'POST {p["slug"]:34s} total {n_total:5d} intro {n_intro:4d} title {n_title} qh2 {qh2} tables {tables} sources {srcs} faq {faqs} inlinks {links} {"OK" if ok else "FAIL"}{warn}')
+
+
+def overlap_checks(posts):
+    """같은 검색어를 두고 우리 글끼리 경쟁하지 않게: 키워드가 같으면 FAIL, 포함 관계면 경고."""
+    norm = lambda s: re.sub(r'[\s·,]', '', s)
+    seen = {}
+    for p in posts:
+        k = norm(p['kw'])
+        for k2, s2 in seen.items():
+            if k == k2:
+                print(f'OVERLAP FAIL {p["slug"]} = {s2} (키워드 같음: {p["kw"]})')
+            elif k in k2 or k2 in k:
+                print(f'OVERLAP 확인 {p["slug"]} ~ {s2} (키워드 포함 관계, 각도가 다른지 확인)')
+        seen[k] = p['slug']
 
 
 REPEAT_WORDS = ['정리했습니다', '편이 정확합니다', '편이 낫습니다', '것이 좋습니다', '중요합니다', '확인하는 것이']
@@ -518,6 +546,7 @@ if __name__ == '__main__':
     copy_assets()
     calcs = load_calcs()
     posts = load_posts()
+    overlap_checks(posts)
     slugs = [c['slug'] for c in calcs] + [p['slug'] for p in posts] + [c['id'] for c in cfg['categories']] + [c['id'] for c in cfg.get('blog_categories', [])] + ['search', 'admin', 'api', 'assets', 'images']
     dup = {x for x in slugs if slugs.count(x) > 1}
     if dup:
