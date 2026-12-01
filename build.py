@@ -238,7 +238,9 @@ def post_checks(p):
     raw = ' '.join(str(x[1]) for x in body)
     links = len(re.findall(r'href="/[a-z0-9-]+/"', raw)) + sum(1 for x in body if x[0] == 'CALC')
     n_title = len(p['title'])
-    title_ok = 13 <= n_title <= 22 and p['kw'] in p['title']          # 제목 15~20자 내외, 키워드 포함
+    kw_core = [w for w in p['kw'].split() if w not in ('비용', '계산', '가격', '요금')] or p['kw'].split()
+    title_amount = re.search(r'\d[\d,.]*\s*(만|천|억)?\s*원|\d+(\.\d+)?\s*%', p['title'])   # 제목에 답(금액·비율)을 적지 않는다
+    title_ok = 13 <= n_title <= 24 and all(w in p['title'] for w in kw_core) and not title_amount
     desc_ok = bool(re.search(r'\d', p.get('desc', '')))               # 메타 설명에 핵심 금액(숫자)
     h2s = [x[1] for x in body if x[0] == 'H2']
     qh2 = sum(1 for h in h2s if h.strip().endswith('?'))               # 질문형 소제목 수
@@ -247,7 +249,7 @@ def post_checks(p):
     rep = {w: raw.count(w) for w in REPEAT_WORDS if raw.count(w) > 2}
     warns = []
     if not title_ok:
-        warns.append(f'제목 {n_title}자(13~22자, 키워드 포함)')
+        warns.append(f'제목 {n_title}자(13~24자, 키워드 핵심 단어 포함, 금액·비율 금지)')
     if not desc_ok:
         warns.append('메타 설명에 금액 없음')
     if qh2 < 3:
