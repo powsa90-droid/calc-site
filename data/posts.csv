@@ -21,3 +21,5 @@ date,kw,title,slug,category,url,volume,competition,note
 2026-11-30,사다리차 비용,사다리차 비용 10층이면 얼마일까?,ladder-truck-cost-by-floor,home,https://howmuchnote.com/ladder-truck-cost-by-floor/,1천~1만,중간,11/30 Claude 작성
 2026-12-02,자동차 종합검사 비용,자동차 종합검사 비용 얼마나 들까?,car-comprehensive-inspection-cost,living,https://howmuchnote.com/car-comprehensive-inspection-cost/,미확인,낮음,12/2 Claude 작성 (공단 수수료표·감면 계산, 겹침 다름)
 2026-12-02,전세대출 2억 이자,전세대출 2억 이자 한 달에 얼마일까?,jeonse-loan-200m-interest,money,https://howmuchnote.com/jeonse-loan-200m-interest/,미확인,낮음,12/2 Claude 작성 (대출 이자 계산기 롱테일, 겹침 다름)
+2026-12-02,투룸 이사 비용,투룸 이사 비용 포장이사면 얼마일까?,two-room-moving-cost,home,https://howmuchnote.com/two-room-moving-cost/,100~1천,중간,12/2 Claude 작성 (업체 4곳 공개가, 겹침 비슷함: one-room-moving-cost)
+2026-12-02,자동차 탁송 비용,자동차 탁송 비용 서울 부산 얼마일까?,car-transport-cost-seoul-busan,living,https://howmuchnote.com/car-transport-cost-seoul-busan/,100~1천,중간,12/2 Claude 작성 (탁송 업체 3곳 요금표, 겹침 다름)
