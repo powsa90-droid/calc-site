@@ -1,0 +1,53 @@
+# 예약 글 공개: data/posts/*.json 의 publish_at 이 지났는데 data/scheduled-published.txt 에 아직 없으면
+# 그 slug 를 적어 main 에 커밋한다. 커밋이 생기면 Cloudflare Pages 가 build.py 로 다시 빌드해 글이 공개된다.
+# PC 가 꺼져 있어도 GitHub 서버에서 돈다. 15분마다 실행(GitHub 사정으로 몇 분 늦을 수 있음).
+name: Scheduled publish
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find due posts
+        id: due
+        run: |
+          python3 - <<'PY'
+          import glob, json, os
+          from datetime import datetime, timezone, timedelta
+          now = datetime.now(timezone(timedelta(hours=9)))
+          mark = "data/scheduled-published.txt"
+          done = set(open(mark, encoding="utf-8").read().split()) if os.path.exists(mark) else set()
+          due = []
+          for fp in glob.glob("data/posts/*.json"):
+              p = json.load(open(fp, encoding="utf-8"))
+              pa = p.get("publish_at")
+              if pa and datetime.fromisoformat(pa) <= now and p["slug"] not in done:
+                  due.append(p["slug"])
+          print("now:", now.isoformat(), "due:", due or "없음")
+          if due:
+              with open(mark, "a", encoding="utf-8") as f:
+                  for s in sorted(due):
+                      f.write(f"{s} {now.strftime('%Y-%m-%dT%H:%M%z')}\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"slugs={' '.join(sorted(due))}\n")
+          PY
+      - name: Commit (Cloudflare Pages rebuild)
+        if: steps.due.outputs.slugs != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/scheduled-published.txt
+          git commit -q -m "scheduled publish: ${{ steps.due.outputs.slugs }}"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
