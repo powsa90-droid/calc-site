@@ -12,7 +12,8 @@ src/images/{slug}/          글 이미지 (site/images로 복사)
 """
 import json, glob, os, shutil, html, re, hashlib
 from urllib.parse import quote
-from datetime import date
+from datetime import date, datetime, timezone, timedelta
+KST = timezone(timedelta(hours=9))
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, 'site')
@@ -189,6 +190,12 @@ def load_posts():
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, 'data/posts/*.json'))):
         p = json.load(open(f, encoding='utf-8'))
+        # 예약 글: "publish_at": "2026-12-04T13:00:00+09:00" 이 지나기 전에는 빌드에서 뺀다.
+        # PREVIEW=1 python3 build.py 로 빌드하면 예약 글도 넣어 검사·미리보기할 수 있다.
+        # .github/workflows/scheduled-publish.yml 이 시각이 지나면 커밋을 남겨 Cloudflare가 다시 빌드하게 한다.
+        if p.get('publish_at') and datetime.fromisoformat(p['publish_at']) > datetime.now(KST) and not os.environ.get('PREVIEW'):
+            print(f'예약: {p["slug"]} ({p["publish_at"]} 공개, 이번 빌드에서 제외)')
+            continue
         p['img_url'] = f'/images/{p["slug"]}/01.jpg' if os.path.exists(os.path.join(ROOT, f'src/images/{p["slug"]}/01.jpg')) else ''
         out.append(p)
     out.sort(key=lambda p: (p['date'], p['slug']), reverse=True)
