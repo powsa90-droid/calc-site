@@ -178,7 +178,7 @@ def build_calc(c, calcs):
 </main>{js}'''
     os.makedirs(os.path.join(SITE, c['slug']), exist_ok=True)
     open(os.path.join(SITE, c['slug'], 'index.html'), 'w', encoding='utf-8').write(
-        page(c['title'] + ' | ' + cfg['name'], c['desc'], path, body, head, c['category'], 'article'))
+        page(c['title'] + ' | ' + cfg['name'], c['desc'], path, body, ('<meta name="robots" content="noindex,follow">\n' if c.get('hidden') else '') + head, c['category'], 'article'))
     n = text_len(c['guide']) + text_len([['P', c['lead']]] + [['P', b] for b in c.get('basis', [])]) + sum(len(re.sub(r'\s', '', q + re.sub('<[^>]+>', '', a))) for q, a in c.get('faq', []))
     print(f'{c["slug"]:28s} guide_chars {n:5d} {"OK" if n >= 1500 else "FAIL(<1500)"}')
 
@@ -462,7 +462,8 @@ def build_search(posts, calcs):
 OP = cfg.get('operator', {"name": cfg['name'], "role": cfg['name'] + " 운영자"})
 ABOUT = (f'<p>{cfg["name"]}는 "이거 얼마 들어?"라는 질문에 숫자로 답하는 생활 비용 사이트입니다. 결혼과 이사, 장례 같은 큰 행사부터 가전 전기세나 자격증 응시료 같은 작은 지출까지, 실제로 얼마가 드는지를 공식 자료와 직접 계산한 숫자로 정리합니다. 연봉 실수령액, 퇴직금, 대출 이자, 취득세처럼 자주 필요한 계산은 무료 계산기로 바로 해 볼 수 있습니다.</p>'
          f'<h2>운영자 소개</h2>'
-         f'<p>안녕하세요, {cfg["name"]}를 운영하는 {esc(OP["name"])}입니다. 일상생활 속에서 한 번쯤 꼭 필요해지는 정보들을 직접 알아보고, 보기 쉽게 잘 정리해서 여러분께 전해 드리고 싶어 이 사이트를 운영하고 있습니다. 돈이 드는 일일수록 "그래서 우리 집은 얼마가 드는지"가 궁금한데, 막상 찾아보면 숫자가 흩어져 있거나 기준이 적혀 있지 않은 경우가 많았습니다. 그래서 숫자 하나를 쓰더라도 어디서 확인했는지, 어떤 조건으로 계산했는지를 함께 적는 것을 원칙으로 삼고 있습니다.</p>'
+         f'<p>안녕하세요, {cfg["name"]}를 운영하는 {esc(OP["name"])}입니다. 회사에서는 경영기획과 총무 일을 하고, 집에서는 쌍둥이를 키우는 아빠입니다. 총무 일을 하다 보니 견적을 받아 비교하고 "이건 얼마가 적당한가"를 따지는 일이 몸에 배어 있습니다. 그런데 쌍둥이를 맞이하면서 분만, 산후조리원, 예방접종처럼 처음 겪는 비용이 한꺼번에 몰려오자, 정작 우리 집 일에는 숫자가 흩어져 있거나 기준이 적혀 있지 않아 답답한 경우가 많았습니다.</p>'
+         f'<p>그래서 회사에서 하던 방식 그대로 공식 자료를 찾고, 조건을 바꿔 가며 직접 계산해 정리하기 시작한 것이 이 사이트입니다. 숫자 하나를 쓰더라도 어디서 확인했는지, 어떤 조건으로 계산했는지를 함께 적고, 제가 직접 겪어 본 비용은 글 안에 따로 표시해 둡니다.</p>'
          '<h2>글을 쓰는 원칙</h2>'
          '<p>첫째, 금액과 기준은 정부 기관, 공공기관, 업체의 공식 안내처럼 확인 가능한 자료에서만 가져옵니다. 다른 사람의 블로그에 적힌 숫자를 그대로 옮기지 않으며, 확인하지 못한 숫자는 쓰지 않습니다.</p>'
          '<p>둘째, 글마다 직접 계산한 표를 넣습니다. 인원별, 평형별, 근무일수별처럼 조건을 바꿔 가며 직접 계산해 보고, 표 위에 어떤 기준으로 계산했는지를 적어 둡니다. 계산기는 고용노동부, 국민연금공단, 국민건강보험공단, 국세청, 한국은행, 국가법령정보센터가 공개한 법령과 고시를 기준으로 만들었습니다.</p>'
@@ -561,7 +562,10 @@ if __name__ == '__main__':
     if dup:
         raise SystemExit(f'slug 중복: {dup}')
     by = {c['slug']: c for c in calcs}
-    for c in calcs:
+    allcalcs = calcs
+    # hidden: true 계산기는 페이지는 만들되 noindex, 메뉴·사이트맵·검색·추천 목록에서는 뺀다
+    calcs = [c for c in allcalcs if not c.get('hidden')]
+    for c in allcalcs:
         c['posts'] = [p for p in posts if c['slug'] in p.get('calcs', [])][:4]
         build_calc(c, calcs)
     for p in posts:
