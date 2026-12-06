@@ -204,7 +204,7 @@ def load_posts():
 
 def post_card(p):
     cat = BCATS.get(p['category'], {}).get('name', '')
-    img = f'<img src="{p["img_url"]}" alt="{esc(p["kw"])}" loading="lazy">' if p['img_url'] else '<span class="pc-noimg">₩</span>'
+    img = f'<img src="{p["img_url"]}" alt="{esc(p.get("alt") or p["kw"])}" loading="lazy">' if p['img_url'] else '<span class="pc-noimg">₩</span>'
     return (f'<a class="pcard" href="/{p["slug"]}/"><span class="pc-img">{img}</span><span class="pc-body">'
             f'<span class="card-cat">{esc(cat)}</span><strong>{esc(p["title"])}</strong>'
             f'<span class="card-desc">{esc(p["desc"][:70])}…</span></span></a>')
@@ -307,7 +307,7 @@ def build_post(p, posts, calcs_by_slug):
         rel_html += f'<section class="related"><h2>함께 보면 좋은 글</h2><div class="pgrid">{"".join(post_card(x) for x in same)}</div></section>'
     if rel_calcs:
         rel_html += f'<section class="related"><h2>관련 계산기</h2><div class="grid">{"".join(card(c) for c in rel_calcs)}</div></section>'
-    hero = f'<img class="post-hero" src="{p["img_url"]}" alt="{esc(p["kw"])}">' if p['img_url'] else ''
+    hero = f'<img class="post-hero" src="{p["img_url"]}" alt="{esc(p.get("alt") or p["kw"])}">' if p['img_url'] else ''
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": p['title'], "description": p['desc'],
            "datePublished": p['date'], "dateModified": p.get('updated', p['date']),
            "image": D + p['img_url'] if p['img_url'] else f'{D}/assets/og.png',
