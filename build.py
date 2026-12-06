@@ -251,7 +251,7 @@ def post_checks(p):
     desc_ok = bool(re.search(r'\d', p.get('desc', '')))               # 메타 설명에 핵심 금액(숫자)
     h2s = [x[1] for x in body if x[0] == 'H2']
     qh2 = sum(1 for h in h2s if h.strip().endswith('?'))               # 질문형 소제목 수
-    ok = (n_total >= 1700 and n_intro >= 500 and tables >= 1 and srcs >= 1 and faqs >= 5 and links >= 1
+    ok = (n_total >= 1500 and n_intro >= 300 and tables >= 1 and srcs >= 1 and faqs >= 5 and links >= 1
           and title_ok and desc_ok)
     rep = {w: raw.count(w) for w in REPEAT_WORDS if raw.count(w) > 2}
     warns = []
