@@ -24,6 +24,13 @@
         "home": true
       },
       {
+        "slug": "jeonse-guarantee-insurance-cost-300m",
+        "item": "전세보증보험(HUG)",
+        "basis": "전세 3억 아파트, 2년",
+        "low": 64.2,
+        "high": 92.4
+      },
+      {
         "slug": "two-room-moving-cost",
         "item": "투룸 포장이사",
         "basis": "2.5톤, 3곳 평균",
