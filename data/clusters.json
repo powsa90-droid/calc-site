@@ -121,6 +121,13 @@
         "item": "아파트 취득세",
         "basis": "매매 6억, 전용 85㎡ 이하 1주택",
         "rep": 660
+      },
+      {
+        "slug": "apartment-maintenance-fee-32pyeong",
+        "item": "아파트 관리비",
+        "basis": "한 달, 전국 세대당 평균(2026년 3월)",
+        "rep": 22.4,
+        "approx": true
       }
     ]
   }
