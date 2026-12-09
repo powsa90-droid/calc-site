@@ -1,0 +1,28 @@
+[
+  {
+    "id": "home",
+    "name": "집·이사",
+    "title": "집·이사 비용 가격표",
+    "lead": "계약하는 날부터 짐을 풀 때까지 드는 돈입니다.",
+    "desc": "중개수수료, 이사비, 사다리차, 입주청소, 도배처럼 집을 구하고 이사할 때 드는 비용을 업체 공개 가격과 법정 요율로 확인해 한 표에 모았습니다.",
+    "intro": "업체가 공개한 요금표와 법정 요율로 확인한 금액을 한 표에 모았습니다. 항목을 누르면 계산 기준과 출처가 나옵니다.",
+    "main_calc": "brokerage-fee",
+    "calcs": ["brokerage-fee", "acquisition-tax", "loan-interest", "jeonse-wolse-conversion"],
+    "bar_max": 250,
+    "rows": [
+      {"slug": "jeonse-300m-brokerage-fee", "item": "전세 중개수수료", "basis": "전세 3억, 부가세 포함", "rep": 99, "home": true},
+      {"slug": "two-room-moving-cost", "item": "투룸 포장이사", "basis": "2.5톤, 3곳 평균", "low": 85, "rep": 91.5, "high": 110, "approx": true, "home": true},
+      {"slug": "one-room-moving-cost", "item": "원룸 반포장이사", "basis": "1톤, 3곳 평균", "rep": 27.5, "approx": true},
+      {"slug": "ladder-truck-cost-by-floor", "item": "사다리차", "basis": "5톤 이사, 10층 한쪽, 부가세 별도", "rep": 18},
+      {"slug": "move-in-cleaning-cost-30pyeong", "item": "입주청소", "basis": "30평 기본, 3곳 평균", "low": 33, "rep": 35, "high": 36.5, "approx": true, "home": true},
+      {"slug": "wallpaper-cost-24pyeong", "item": "도배 (합지)", "basis": "24평", "low": 90, "high": 150, "home": true},
+      {"slug": "wallpaper-cost-24pyeong", "item": "도배 (실크)", "basis": "24평", "low": 170, "high": 230},
+      {"slug": "grout-cost-bathroom-2", "item": "줄눈 시공", "basis": "욕실 바닥 2곳과 현관, 폴리우레아", "low": 17, "rep": 27, "high": 70, "approx": true},
+      {"slug": "aircon-relocation-cost", "item": "에어컨 이전 설치", "basis": "삼성 벽걸이", "rep": 19.3},
+      {"slug": "boiler-replacement-cost", "item": "보일러 교체", "basis": "18K급, 3사 평균", "rep": 98.7, "approx": true},
+      {"slug": "water-leak-detection-cost", "item": "누수탐지", "basis": "아파트, 계량기 1대", "low": 10, "rep": 16, "high": 30, "approx": true},
+      {"slug": "jeonse-loan-200m-interest", "item": "전세대출 이자", "basis": "2억, 연 4%, 한 달", "rep": 66.7, "approx": true},
+      {"slug": "apartment-acquisition-tax-600m", "item": "아파트 취득세", "basis": "매매 6억, 전용 85㎡ 이하 1주택", "rep": 660}
+    ]
+  }
+]

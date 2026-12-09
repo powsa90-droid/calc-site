@@ -21,6 +21,24 @@ cfg = json.load(open(os.path.join(ROOT, 'data/config.json'), encoding='utf-8'))
 D = cfg['domain'].rstrip('/')
 CATS = {c['id']: c for c in cfg['categories']}
 BCATS = {c['id']: c for c in cfg.get('blog_categories', [])}
+_clf = os.path.join(ROOT, 'data/clusters.json')
+CLUSTERS = json.load(open(_clf, encoding='utf-8')) if os.path.exists(_clf) else []
+CL = {c['id']: c for c in CLUSTERS}
+
+
+def man(x):
+    """만 원 단위 숫자를 '91만 5천'처럼 적는다."""
+    m = int(x); r = round((x - m) * 10)
+    return (f'{m:,}만' if m else '') + ((' ' if m else '') + f'{r}천' if r else '')
+
+
+def ymd(d):
+    return d.replace('-', '.')
+
+
+def kdate(d):
+    y, m, dd = d.split('-')
+    return f'{int(m)}월 {int(dd)}일'
 esc = html.escape
 _sjs = os.path.join(ROOT, 'src/assets/search.js')
 SEARCH_V = hashlib.md5(open(_sjs, 'rb').read()).hexdigest()[:8] if os.path.exists(_sjs) else '1'
@@ -51,12 +69,12 @@ def ad(n):
 
 
 def nav(active=''):
-    items = ''.join(
-        f'<a href="/{c["id"]}/"{" class=on" if c["id"] == active else ""}>{esc(c["name"])}</a>'
-        for c in cfg.get('blog_categories', []))
-    items += f'<a href="/calculators/" class="nav-calc{" on" if active in CATS or active == "calculators" else ""}">계산기</a>'
+    items = ''.join(f'<a href="/{c["id"]}/"{" class=on" if c["id"] == active else ""}>{esc(c["name"])}</a>' for c in CLUSTERS)
+    more_on = active == 'more' or (active in BCATS and active not in CL)
+    items += f'<a href="/more/"{" class=on" if more_on else ""}>그 밖의 비용</a>'
+    items += f'<a href="/calculators/"{" class=on" if active in CATS or active == "calculators" else ""}>계산기</a>'
     return f'''<header class="top"><div class="wrap top-in">
-<a class="logo" href="/"><span class="logo-mark">₩</span>{esc(cfg["name"])}</a>
+<a class="logo" href="/">{esc(cfg["name"])}</a>
 <nav class="cats">{items}</nav>
 <a class="search-btn" id="searchBtn" href="/search/" aria-label="검색 (단축키 /)">{ICON_SEARCH}</a></div></header>
 <div class="sx" id="sx" hidden><div class="sx-back" data-close></div>
@@ -89,7 +107,7 @@ def page(title, desc, path, body, extra_head='', active='', og_type='website', o
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#0d223a">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="theme-color" content="#2B5BFF">
 <link rel="alternate" type="application/rss+xml" title="{esc(cfg["name"])}" href="{D}/rss.xml">
 {extra_head}{cfg["HEAD_EXTRA"]}
 </head><body>
@@ -129,9 +147,8 @@ def text_len(items):
 
 
 def card(c):
-    cat = CATS[c['category']]['name']
-    return f'''<a class="card" href="/{c["slug"]}/"><span class="card-ico">{c.get("icon", "≡")}</span>
-<span class="card-cat">{esc(cat)}</span><strong>{esc(c["name"])}</strong><span class="card-desc">{esc(c["short"])}</span></a>'''
+    return (f'<a class="cl" href="/{c["slug"]}/"><strong>{esc(c["name"])}</strong>'
+            f'<span>{esc(c["short"])}</span></a>')
 
 
 def build_calc(c, calcs):
@@ -203,11 +220,10 @@ def load_posts():
 
 
 def post_card(p):
-    cat = BCATS.get(p['category'], {}).get('name', '')
-    img = f'<img src="{p["img_url"]}" alt="{esc(p.get("alt") or p["kw"])}" loading="lazy">' if p['img_url'] else '<span class="pc-noimg">₩</span>'
-    return (f'<a class="pcard" href="/{p["slug"]}/"><span class="pc-img">{img}</span><span class="pc-body">'
-            f'<span class="card-cat">{esc(cat)}</span><strong>{esc(p["title"])}</strong>'
-            f'<span class="card-desc">{esc(p["desc"][:70])}…</span></span></a>')
+    n = len(p.get('sources', []))
+    meta = f'{ymd(p.get("updated", p["date"]))} 확인' + (f', 출처 {n}곳' if n else '')
+    return (f'<a class="pl" href="/{p["slug"]}/"><strong>{esc(p["title"])}</strong>'
+            f'<span>{esc(p["desc"][:78])}…</span><i>{meta}</i></a>')
 
 
 def render_post_body(items, calcs_by_slug):
@@ -223,9 +239,9 @@ def render_post_body(items, calcs_by_slug):
         elif k == 'CALC':
             c = calcs_by_slug.get(v)
             if c:
-                out.append(f'<a class="calc-link" href="/{c["slug"]}/"><span class="cl-ico">{c.get("icon", "≡")}</span>'
+                out.append(f'<a class="calc-link" href="/{c["slug"]}/">'
                            f'<span><strong>{esc(c["name"])}로 직접 계산해 보기</strong><span class="card-desc">{esc(c["short"])}</span></span>'
-                           f'<span class="cl-go">계산하기 →</span></a>')
+                           f'<span class="cl-go">계산하기</span></a>')
         elif k == 'IMG':
             src, cap = v
             out.append(f'<figure class="pimg"><img src="{src}" alt="{esc(cap)}" loading="lazy"><figcaption>{esc(cap)}</figcaption></figure>')
@@ -334,32 +350,144 @@ def build_post(p, posts, calcs_by_slug):
 
 def build_blog_cats(posts):
     for cat in cfg.get('blog_categories', []):
+        if cat['id'] in CL:
+            continue
         items = [p for p in posts if p['category'] == cat['id']]
-        body = (f'<main class="wrap"><p class="crumb"><a href="/">홈</a></p><h1>{esc(cat["name"])} 비용</h1>'
+        body = (f'<main class="wrap"><p class="crumb"><a href="/">홈</a> › <a href="/more/">그 밖의 비용</a></p><h1>{esc(cat["name"])} 비용</h1>'
                 f'<p class="lead">{esc(cat["desc"])}</p><div class="pgrid">{"".join(post_card(p) for p in items) or "<p>곧 글이 올라옵니다.</p>"}</div></main>')
         os.makedirs(os.path.join(SITE, cat['id']), exist_ok=True)
         open(os.path.join(SITE, cat['id'], 'index.html'), 'w', encoding='utf-8').write(
             page(f'{cat["name"]} 비용 정리 | {cfg["name"]}', cat['desc'], f'/{cat["id"]}/', body, active=cat['id']))
 
 
-def build_home(calcs, posts):
-    latest = ''.join(post_card(p) for p in posts[:12])
-    calc_secs = ''
-    for cat in cfg['categories']:
-        items = [c for c in calcs if c['category'] == cat['id']]
+def build_more(posts):
+    secs = ''
+    for cat in cfg.get('blog_categories', []):
+        if cat['id'] in CL:
+            continue
+        items = [p for p in posts if p['category'] == cat['id']]
         if items:
-            calc_secs += f'<h3 class="sub"><a href="/{cat["id"]}/">{esc(cat["name"])}</a></h3><div class="grid">{"".join(card(c) for c in items)}</div>'
-    pw = popular_words(posts, calcs)[:8]
-    pop = ('<span>많이 찾는 검색어</span>' + ''.join(f'<a href="/search/?q={quote(k)}">{esc(k)}</a>' for k in pw)) if pw else ''
-    post_sec = f'<section class="home-sec"><h2>최신 비용 정리</h2><div class="pgrid">{latest}</div></section>' if posts else ''
-    body = (f'<div class="hero"><div class="wrap"><h1>{esc(cfg["name"])}</h1><p>{esc(cfg["tagline"])}</p>'
-            f'<p class="hero-sub">공식 자료와 직접 계산한 숫자, 확인한 날짜를 함께 적습니다.</p>'
-            f'<div class="hero-search">{search_form("big", "어떤 비용이 궁금하세요? " + SEARCH_PH)}'
-            f'<div class="pop-chips" id="popChips">{pop}</div></div></div></div>'
-            f'<main class="wrap">{post_sec}{ad(1)}<section class="home-sec"><h2><a href="/calculators/">생활 계산기</a></h2>{calc_secs}</section></main>')
+            secs += (f'<section class="home-sec"><h2><a href="/{cat["id"]}/">{esc(cat["name"])}</a></h2>'
+                     f'<div class="pgrid">{"".join(post_card(p) for p in items)}</div></section>')
+    body = (f'<main class="wrap"><p class="crumb"><a href="/">홈</a></p><h1>그 밖의 비용</h1>'
+            f'<p class="lead">가격표로 묶기 전인 분야의 비용 글입니다. 글마다 출처와 확인한 날짜를 적어 둡니다.</p>{secs}</main>')
+    os.makedirs(os.path.join(SITE, 'more'), exist_ok=True)
+    open(os.path.join(SITE, 'more', 'index.html'), 'w', encoding='utf-8').write(
+        page(f'그 밖의 비용 정리 | {cfg["name"]}', '월급·세금, 자동차, 결혼·가족, 교육처럼 여러 분야의 비용 글 모음입니다.', '/more/', body, active='more'))
+
+
+def price_text(r):
+    ap = '약 ' if r.get('approx') else ''
+    if r.get('rep') is not None:
+        return f'{ap}{man(r["rep"])} 원'
+    return f'{man(r["low"])}~{man(r["high"])} 원'
+
+
+def price_table(cl, by_slug, full):
+    rows = [r for r in cl['rows'] if r['slug'] in by_slug and (full or r.get('home'))]
+    mx = cl.get('bar_max', 250)
+    trs = ''
+    for r in rows:
+        p = by_slug[r['slug']]
+        name = f'<th scope="row"><a href="/{p["slug"]}/">{esc(r["item"])}</a></th><td class="pt-b">{esc(r["basis"])}</td>'
+        if not full:
+            trs += f'<tr>{name}<td class="pt-n pt-rep">{price_text(r)}</td></tr>'
+            continue
+        lo, hi, rp = r.get('low'), r.get('high'), r.get('rep')
+        a, b = (lo, hi) if lo is not None and hi is not None else (rp, rp)
+        bar = ''
+        if b is not None and b <= mx:
+            w = max((b - a) / mx * 100, 2.4)
+            bar = f'<span class="pt-bar"><i style="left:{min(a / mx * 100, 97.6):.1f}%;width:{w:.1f}%"></i></span>'
+        ap = '약 ' if r.get('approx') and rp is not None else ''
+        trs += (f'<tr>{name}<td class="pt-n">{man(lo) if lo is not None else ""}</td>'
+                f'<td class="pt-n pt-rep">{ap + man(rp) if rp is not None else ""}</td>'
+                f'<td class="pt-n">{man(hi) if hi is not None else ""}</td><td class="pt-r">{bar}</td>'
+                f'<td class="pt-n pt-m">{len(p.get("sources", []))}곳</td><td class="pt-n pt-m">{ymd(p.get("updated", p["date"]))}</td></tr>')
+    if full:
+        head = (f'<th scope="col">항목</th><th scope="col">기준</th><th scope="col" class="pt-n">최저</th><th scope="col" class="pt-n">대표 금액</th>'
+                f'<th scope="col" class="pt-n">최고</th><th scope="col">범위 (0~{mx}만 원)</th><th scope="col" class="pt-n">출처</th><th scope="col" class="pt-n">확인일</th>')
+    else:
+        head = '<th scope="col">항목</th><th scope="col">기준</th><th scope="col" class="pt-n">금액</th>'
+    return f'<div class="pt-wrap"><table class="pt{" pt-full" if full else ""}"><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>'
+
+
+def check_log(posts, n=3):
+    ev = [(p['date'], 1, f'{esc(p["kw"])} 글을 새로 올렸습니다.') for p in posts]
+    upd = {}
+    for p in posts:
+        if p.get('updated') and p['updated'] != p['date']:
+            upd[p['updated']] = upd.get(p['updated'], 0) + 1
+    ev += [(d, 0, f'글 {c}개의 금액과 출처를 다시 확인했습니다.') for d, c in upd.items()]
+    ev.sort(reverse=True)
+    return ''.join(f'<div class="log-row"><b>{kdate(d)}</b><span>{t}</span></div>' for d, _, t in ev[:n])
+
+
+def trust_html(posts):
+    return (f'<section class="trust"><div class="trust-a"><h2>숫자를 확인하는 방법</h2>'
+            f'<p>업체 가격은 공식 요금표를 세 곳 이상 모아 평균을 냅니다. 세금과 수수료는 법령의 요율로 계산합니다. 요율이 바뀌는 1월과 7월에 계산기를 모두 다시 확인합니다.</p>'
+            f'<p class="trust-op"><b>{esc(OP["name"])}</b>회사에서는 경영기획과 총무 일을 하고, 집에서는 쌍둥이를 키웁니다. <a href="/about/">운영자 소개</a></p></div>'
+            f'<div class="trust-b"><h2>확인 기록</h2>{check_log(posts)}</div></section>')
+
+
+def build_cluster(cl, posts, calcs_by):
+    by_slug = {p['slug']: p for p in posts}
+    items = [p for p in posts if p['category'] == cl['id']]
+    cs = [calcs_by[s] for s in cl.get('calcs', []) if s in calcs_by]
+    mc = calcs_by.get(cl.get('main_calc'))
+    last = max([p.get('updated', p['date']) for p in items] or [cfg['updated']])
+    btn = f'<a class="pill pill-w" href="/{mc["slug"]}/">{esc(mc["name"])}로 계산하기</a>' if mc else ''
+    body = (f'<main class="wrap wide"><div class="chero"><div><p class="crumb"><a href="/">홈</a></p><h1>{esc(cl["title"])}</h1>'
+            f'<p>{esc(cl["intro"])} 마지막 확인은 {ymd(last)}입니다.</p></div>{btn}</div>'
+            f'{price_table(cl, by_slug, True)}'
+            f'<p class="pt-note">단위는 원입니다. 대표 금액은 확인한 곳들의 평균이나 중간값이고, 범위로만 확인한 항목은 대표 금액을, 한 가지 기준으로 확인한 항목은 최저와 최고를 비워 두었습니다.</p>'
+            f'{ad(1)}'
+            f'<div class="csplit"><section><h2>{esc(cl["name"])} 비용 글</h2><div class="pgrid one">{"".join(post_card(p) for p in items)}</div></section>'
+            f'<aside><h2>{esc(cl["name"])} 계산기</h2><div class="grid one">{"".join(card(c) for c in cs)}</div>'
+            f'<div class="tip"><h3>나는 얼마 냈는지 알려 주세요</h3><p>실제로 낸 금액을 지역, 시기와 함께 보내 주시면 확인한 뒤 가격표에 반영합니다.</p>'
+            f'<a class="pill" href="/contact/">낸 금액 보내기</a></div></aside></div>'
+            f'{trust_html(posts)}</main>')
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": cfg['name'], "item": D + '/'},
+        {"@type": "ListItem", "position": 2, "name": cl['name'], "item": f'{D}/{cl["id"]}/'}]}
+    os.makedirs(os.path.join(SITE, cl['id']), exist_ok=True)
+    open(os.path.join(SITE, cl['id'], 'index.html'), 'w', encoding='utf-8').write(
+        page(f'{cl["title"]} | {cfg["name"]}', cl['desc'], f'/{cl["id"]}/', body,
+             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', active=cl['id']))
+
+
+HOME_CALC = '''<div class="hc"><h2>전세 중개수수료 계산기</h2>
+<label for="hcAmt">전세 보증금 (만 원)</label>
+<input id="hcAmt" type="text" inputmode="numeric" autocomplete="off" value="30,000">
+<div class="hc-pre"><button type="button" data-v="10000">1억</button><button type="button" data-v="20000">2억</button><button type="button" data-v="30000" class="on">3억</button><button type="button" data-v="50000">5억</button><button type="button" data-v="70000">7억</button></div>
+<div class="hc-res"><span>내가 내는 중개수수료 상한 (부가세 포함)</span><b id="hcOut">990,000원</b></div>
+<p class="hc-note">적용 요율 <span id="hcRate">0.3%</span>. 공인중개사법 시행규칙 제20조의 주택 임대차 요율입니다. <a href="/brokerage-fee/">매매와 월세 계산하기</a></p></div>
+<script>(function(){var L=[[5e7,.005,2e5],[1e8,.004,3e5],[6e8,.003,0],[12e8,.004,0],[15e8,.005,0],[Infinity,.006,0]],i=document.getElementById('hcAmt'),o=document.getElementById('hcOut'),r=document.getElementById('hcRate'),b=document.querySelectorAll('.hc-pre button');
+function run(){var m=Number(i.value.replace(/[^0-9]/g,''))||0,a=m*1e4,rt=0,cap=0;for(var k=0;k<L.length;k++){if(a<L[k][0]){rt=L[k][1];cap=L[k][2];break}}var f=Math.floor(a*rt);if(cap&&f>cap)f=cap;var t=f+Math.floor(f*.1);o.textContent=t.toLocaleString('ko-KR')+'원';r.textContent=(rt*100).toFixed(1)+'%'+(cap?' (한도 '+cap.toLocaleString('ko-KR')+'원)':'');i.value=m?m.toLocaleString('ko-KR'):'';b.forEach(function(x){x.classList.toggle('on',Number(x.dataset.v)===m)})}
+i.addEventListener('input',run);b.forEach(function(x){x.addEventListener('click',function(){i.value=x.dataset.v;run()})});run()})();</script>'''
+
+
+def build_home(calcs, posts):
+    by_slug = {p['slug']: p for p in posts}
+    calcs_by = {c['slug']: c for c in calcs}
+    secs = ''
+    for cl in CLUSTERS:
+        cs = [calcs_by[s] for s in cl.get('calcs', []) if s in calcs_by]
+        secs += (f'<section class="csec"><div class="csec-l"><h2>{esc(cl["name"])}</h2><p>{esc(cl["lead"])}</p>'
+                 f'{price_table(cl, by_slug, False)}<a class="pill" href="/{cl["id"]}/">{esc(cl["name"])} 가격표 전체 보기</a></div>'
+                 f'<div class="csec-r"><h3>{esc(cl["name"])} 계산기</h3><div class="grid one">{"".join(card(c) for c in cs)}</div></div></section>')
+    rest = [p for p in posts if p['category'] not in CL][:6]
+    rest_sec = (f'<section class="home-sec"><h2><a href="/more/">그 밖의 비용</a></h2><div class="pgrid">{"".join(post_card(p) for p in rest)}</div>'
+                f'<a class="pill pill-g" href="/more/">그 밖의 비용 글 모두 보기</a></section>') if rest else ''
+    first = CLUSTERS[0] if CLUSTERS else None
+    btns = (f'<a class="pill pill-w" href="/{first["id"]}/">{esc(first["name"])} 가격표</a>' if first else '') + '<a class="pill pill-o" href="/calculators/">계산기 전체</a>'
+    body = (f'<div class="wrap wide"><div class="hpanel"><div class="hp-l"><h1>큰돈 나가는 일, 얼마인지 먼저 계산해 보세요</h1>'
+            f'<p>집을 구하고 이사할 때 드는 돈을 법정 요율과 업체 공개 가격으로 계산합니다. 금액마다 계산식과 확인한 날짜를 적습니다.</p>'
+            f'<div class="hp-btns">{btns}</div></div><div class="hp-r">{HOME_CALC}</div></div></div>'
+            f'<main class="wrap wide">{secs}{ad(1)}{rest_sec}{trust_html(posts)}</main>')
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": cfg['name'], "url": D + '/'}
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(
-        page(f'{cfg["name"]} - 생활 비용 정리와 계산기', cfg['tagline'] + '. 연봉 실수령액·퇴직금·대출이자 계산기와 생활 비용 정리.', '/', body,
+        page(f'{cfg["name"]} - 집·이사 비용 계산기와 가격표', '중개수수료, 이사비, 입주청소비처럼 큰돈이 나가는 일을 법정 요율과 업체 공개 가격으로 직접 계산합니다. 금액마다 출처와 확인한 날짜를 적습니다.', '/', body,
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'))
 
 
@@ -557,7 +685,7 @@ if __name__ == '__main__':
     calcs = load_calcs()
     posts = load_posts()
     overlap_checks(posts)
-    slugs = [c['slug'] for c in calcs] + [p['slug'] for p in posts] + [c['id'] for c in cfg['categories']] + [c['id'] for c in cfg.get('blog_categories', [])] + ['search', 'admin', 'api', 'assets', 'images']
+    slugs = [c['slug'] for c in calcs] + [p['slug'] for p in posts] + [c['id'] for c in cfg['categories']] + [c['id'] for c in cfg.get('blog_categories', [])] + ['search', 'admin', 'api', 'assets', 'images', 'more']
     dup = {x for x in slugs if slugs.count(x) > 1}
     if dup:
         raise SystemExit(f'slug 중복: {dup}')
@@ -574,6 +702,9 @@ if __name__ == '__main__':
     build_calc_index(calcs)
     build_cats(calcs)
     build_blog_cats(posts)
+    build_more(posts)
+    for cl in CLUSTERS:
+        build_cluster(cl, posts, by)
     build_static()
     build_search(posts, calcs)
     build_feeds(calcs, posts)
