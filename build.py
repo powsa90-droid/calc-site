@@ -323,6 +323,10 @@ def build_post(p, posts, calcs_by_slug):
         rel_html += f'<section class="related"><h2>함께 보면 좋은 글</h2><div class="pgrid">{"".join(post_card(x) for x in same)}</div></section>'
     if rel_calcs:
         rel_html += f'<section class="related"><h2>관련 계산기</h2><div class="grid">{"".join(card(c) for c in rel_calcs)}</div></section>'
+    if p['category'] in CL:
+        k = CL[p['category']]
+        rel_html = (f'<a class="calc-link alt" href="/{k["id"]}/"><span><strong>{esc(k["name"])} 가격표에서 다른 비용 보기</strong>'
+                    f'<span class="card-desc">{esc(k["lead"])}</span></span><span class="cl-go">가격표 보기</span></a>') + rel_html
     hero = f'<img class="post-hero" src="{p["img_url"]}" alt="{esc(p.get("alt") or p["kw"])}">' if p['img_url'] else ''
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": p['title'], "description": p['desc'],
            "datePublished": p['date'], "dateModified": p.get('updated', p['date']),
@@ -481,13 +485,13 @@ def build_home(calcs, posts):
                 f'<a class="pill pill-g" href="/more/">그 밖의 비용 글 모두 보기</a></section>') if rest else ''
     first = CLUSTERS[0] if CLUSTERS else None
     btns = (f'<a class="pill pill-w" href="/{first["id"]}/">{esc(first["name"])} 가격표</a>' if first else '') + '<a class="pill pill-o" href="/calculators/">계산기 전체</a>'
-    body = (f'<div class="wrap wide"><div class="hpanel"><div class="hp-l"><h1>큰돈 나가는 일, 얼마인지 먼저 계산해 보세요</h1>'
-            f'<p>집을 구하고 이사할 때 드는 돈을 법정 요율과 업체 공개 가격으로 계산합니다. 금액마다 계산식과 확인한 날짜를 적습니다.</p>'
+    body = (f'<div class="wrap wide"><div class="hpanel"><div class="hp-l"><h1>생활 속 돈 나가는 일, 얼마인지 먼저 계산해 보세요</h1>'
+            f'<p>이사, 집수리, 육아처럼 살면서 돈이 나가는 일을 법정 요율과 업체 공개 가격으로 계산합니다. 금액마다 계산식과 확인한 날짜를 적습니다.</p>'
             f'<div class="hp-btns">{btns}</div></div><div class="hp-r">{HOME_CALC}</div></div></div>'
             f'<main class="wrap wide">{secs}{ad(1)}{rest_sec}{trust_html(posts)}</main>')
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": cfg['name'], "url": D + '/'}
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(
-        page(f'{cfg["name"]} - 집·이사 비용 계산기와 가격표', '중개수수료, 이사비, 입주청소비처럼 큰돈이 나가는 일을 법정 요율과 업체 공개 가격으로 직접 계산합니다. 금액마다 출처와 확인한 날짜를 적습니다.', '/', body,
+        page(f'{cfg["name"]} - 생활 비용 계산기와 가격표', '이사비, 중개수수료, 입주청소비처럼 생활 속에서 돈이 나가는 일을 법정 요율과 업체 공개 가격으로 직접 계산합니다. 금액마다 출처와 확인한 날짜를 적습니다.', '/', body,
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'))
 
 

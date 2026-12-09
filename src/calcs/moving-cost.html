@@ -1,0 +1,17 @@
+<form id="calcForm" autocomplete="off">
+<div class="row">
+  <div class="fld" style="grid-column:1/-1"><label>짐의 양</label>
+    <div class="seg"><label><input type="radio" name="ton" value="1"><span>원룸 (1톤)</span></label><label><input type="radio" name="ton" value="2.5" checked><span>10~15평 (2.5톤)</span></label><label><input type="radio" name="ton" value="5"><span>20~30평 (5톤)</span></label><label><input type="radio" name="ton" value="6"><span>30평대 (6톤)</span></label><label><input type="radio" name="ton" value="7.5"><span>40평 이상 (7~7.5톤)</span></label></div></div>
+  <div class="fld" style="grid-column:1/-1"><label>이사 방식</label>
+    <div class="seg" id="kindSeg"><label><input type="radio" name="kind" value="pack" checked><span>포장이사</span></label><label><input type="radio" name="kind" value="half"><span>반포장이사</span></label><label><input type="radio" name="kind" value="normal"><span>일반이사</span></label><label><input type="radio" name="kind" value="van"><span>용달 (차량만)</span></label></div>
+    <p class="hint" id="kindHint">반포장·일반·용달은 공개 가격을 확인한 원룸(1톤)에서만 고를 수 있습니다.</p></div>
+  <div class="fld"><label for="from">출발지 사다리차</label><select id="from">
+    <option value="0" selected>안 씀 (엘리베이터·계단)</option><option value="1">2~5층</option><option value="2">6~10층</option><option value="3">11~15층</option><option value="4">16~20층</option><option value="5">21~24층</option></select></div>
+  <div class="fld"><label for="to">도착지 사다리차</label><select id="to">
+    <option value="0" selected>안 씀 (엘리베이터·계단)</option><option value="1">2~5층</option><option value="2">6~10층</option><option value="3">11~15층</option><option value="4">16~20층</option><option value="5">21~24층</option></select></div>
+  <div class="fld" style="grid-column:1/-1"><label>이사 날짜</label>
+    <div class="seg"><label><input type="radio" name="day" value="0" checked><span>평일·보통 날</span></label><label><input type="radio" name="day" value="1"><span>손 없는 날·월말·성수기</span></label></div></div>
+</div>
+<div class="btns"><button class="btn" type="submit">이사 비용 계산하기</button><button class="btn ghost" type="reset" data-reset>초기화</button></div>
+</form>
+<div class="result" id="res"></div>

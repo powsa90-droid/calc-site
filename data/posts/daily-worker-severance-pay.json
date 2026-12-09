@@ -365,5 +365,8 @@
   "severance-pay",
   "retirement-income-tax",
   "unemployment-benefit"
- ]
+ ],
+ "thumb": {
+  "row": 1
+ }
 }

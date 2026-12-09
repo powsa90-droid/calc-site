@@ -391,3 +391,9 @@ h1{font-size:28px}.post h1{font-size:27px}.chero h1{font-size:30px}
 .calc-link>span:first-child strong{font-size:18px}
 .calc-link .cl-go{flex:none;width:auto}
 @media(max-width:700px){.top-in{gap:8px}.logo{font-size:17px}.cats a{padding:8px 8px}}
+.calc-link.alt{background:var(--soft);color:var(--ink);margin-top:40px}
+.calc-link.alt:hover{background:#dfe6ff;color:var(--ink)}
+.calc-link.alt .card-desc{color:var(--sub)}
+.calc-link.alt .cl-go{background:var(--pri);color:#fff}
+.fld>select{font-weight:600}
+.calc-link>span.cl-go{flex:none;display:inline-block;width:auto}
