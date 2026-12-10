@@ -128,6 +128,13 @@
         "basis": "한 달, 전국 세대당 평균(2026년 3월)",
         "rep": 22.4,
         "approx": true
+      },
+      {
+        "slug": "internet-relocation-installation-cost",
+        "item": "인터넷 이전설치(KT)",
+        "basis": "평일 주간~주말, 부가세 포함",
+        "low": 3.6,
+        "high": 4.5
       }
     ]
   }
