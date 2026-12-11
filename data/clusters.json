@@ -135,6 +135,13 @@
         "basis": "평일 주간~주말, 부가세 포함",
         "low": 3.6,
         "high": 4.5
+      },
+      {
+        "slug": "long-term-repair-reserve-tenant-refund",
+        "item": "장기수선충당금 반환(세입자)",
+        "basis": "월 1만 2천~1만 5천 원, 2년 거주",
+        "low": 28.8,
+        "high": 36
       }
     ]
   }
