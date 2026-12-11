@@ -47,7 +47,7 @@ export async function onRequestGet({ request, env }) {
   const to = DAY_RE.test(q.get("to") || "") ? q.get("to") : ps[ps.length - 1].to;
   const yday = addDays(today, -1);
 
-  const [sumDay, total, series, refs, devices, pages, keywords, others, searches] = await db.batch([
+  const [sumDay, total, series, refs, devices, pages, keywords, others, searches, refPages, refDevices, refUrls, tags, keywordPages] = await db.batch([
     db.prepare("SELECT day, COUNT(*) v, COUNT(DISTINCT vid) u FROM hits WHERE day IN (?, ?) GROUP BY day").bind(today, yday),
     db.prepare("SELECT (SELECT COUNT(*) FROM hits) v, (SELECT COUNT(*) FROM (SELECT DISTINCT day, vid FROM hits)) u"),
     db.prepare("SELECT day, COUNT(*) v, COUNT(DISTINCT vid) u FROM hits WHERE day BETWEEN ? AND ? GROUP BY day").bind(ps[0].from, ps[ps.length - 1].to),
@@ -59,6 +59,14 @@ export async function onRequestGet({ request, env }) {
     // 사이트 내 검색어: 검색 수, 마지막 검색 때 찾은 결과 수(0 = 결과 없음)
     db.prepare(`SELECT q, COUNT(*) c, (SELECT n FROM searches s2 WHERE s2.q = s.q ORDER BY ts DESC LIMIT 1) n
       FROM searches s WHERE day BETWEEN ? AND ? GROUP BY q ORDER BY c DESC, MAX(ts) DESC LIMIT 40`).bind(from, to),
+    // 유입 경로별: 도착한 글, 기기, 출처 게시물 주소, 꼬리표
+    db.prepare("SELECT ref_name n, path p, COUNT(*) c FROM hits WHERE ref_name <> '사이트 내 이동' AND day BETWEEN ? AND ? GROUP BY n, p ORDER BY c DESC, p LIMIT 400").bind(from, to),
+    db.prepare("SELECT ref_name n, device d, COUNT(*) c FROM hits WHERE day BETWEEN ? AND ? GROUP BY n, d").bind(from, to),
+    db.prepare("SELECT ref_name n, ref_url u, COUNT(*) c FROM hits WHERE ref_url IS NOT NULL AND ref_url <> '' AND day BETWEEN ? AND ? GROUP BY n, u ORDER BY c DESC, u LIMIT 100").bind(from, to),
+    db.prepare("SELECT tag t, ref_name n, COUNT(*) c FROM hits WHERE tag IS NOT NULL AND tag <> '' AND day BETWEEN ? AND ? GROUP BY t, n ORDER BY c DESC, t LIMIT 50").bind(from, to),
+    db.prepare(`SELECT keyword k, path p, COUNT(*) c FROM hits WHERE keyword IS NOT NULL AND keyword <> '' AND day BETWEEN ? AND ?
+      AND keyword IN (SELECT keyword FROM hits WHERE keyword IS NOT NULL AND keyword <> '' AND day BETWEEN ? AND ? GROUP BY keyword ORDER BY COUNT(*) DESC LIMIT 30)
+      GROUP BY k, p ORDER BY c DESC, p LIMIT 200`).bind(from, to, from, to),
   ]);
 
   const byDay = Object.fromEntries((series.results || []).map(r => [r.day, r]));
@@ -85,5 +93,10 @@ export async function onRequestGet({ request, env }) {
     keywords: keywords.results || [],
     others: others.results || [],
     searches: searches.results || [],
+    refPages: refPages.results || [],
+    refDevices: refDevices.results || [],
+    refUrls: refUrls.results || [],
+    tags: tags.results || [],
+    keywordPages: keywordPages.results || [],
   });
 }

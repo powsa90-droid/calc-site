@@ -114,7 +114,7 @@ def page(title, desc, path, body, extra_head='', active='', og_type='website', o
 {nav(active)}
 {body}
 {footer()}
-<script>try{{var hit=JSON.stringify({{p:location.pathname,r:document.referrer}});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',hit)))fetch('/api/hit',{{method:'POST',body:hit,keepalive:true}});}}catch(e){{}}</script>
+<script>try{{var hit=JSON.stringify({{p:location.pathname,r:document.referrer,t:(location.search.match(/[?&]from=([^&#]*)/)||[])[1]||''}});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',hit)))fetch('/api/hit',{{method:'POST',body:hit,keepalive:true}});}}catch(e){{}}</script>
 <script src="/assets/search.js?v={SEARCH_V}" defer></script>
 </body></html>'''
 

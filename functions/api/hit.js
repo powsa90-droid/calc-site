@@ -15,7 +15,7 @@ export async function onRequestPost({ request, env }) {
     if (!path.startsWith("/") || path.startsWith("/admin") || path.startsWith("/api")) return ok;
 
     const selfHost = new URL(request.url).hostname;
-    const ref = classify(String(body.r || "").slice(0, 500), selfHost);
+    const ref = classify(String(body.r || "").slice(0, 500), selfHost, body.t);
     const now = new Date();
     const day = kstDay(now);
     const ip = request.headers.get("CF-Connecting-IP") || "";
@@ -24,9 +24,9 @@ export async function onRequestPost({ request, env }) {
 
     await ensureSchema(env.DB);
     await env.DB.prepare(
-      "INSERT INTO hits (ts, day, path, ref_group, ref_name, ref_host, keyword, device, country, vid) VALUES (?,?,?,?,?,?,?,?,?,?)"
+      "INSERT INTO hits (ts, day, path, ref_group, ref_name, ref_host, keyword, device, country, vid, ref_url, tag) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
     ).bind(now.getTime(), day, path, ref.group, ref.name, ref.host || null, ref.keyword || null,
-           deviceOf(ua), (request.cf && request.cf.country) || null, vid).run();
+           deviceOf(ua), (request.cf && request.cf.country) || null, vid, ref.url || null, ref.tag || null).run();
   } catch (e) {
     // 통계 실패가 방문자에게 영향을 주지 않도록 조용히 무시
   }

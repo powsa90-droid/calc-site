@@ -81,6 +81,25 @@ td.t a:hover{color:var(--brand)}
 .nores{display:inline-block;font-size:11px;font-weight:700;color:#d14;background:#ffe9ee;border-radius:6px;padding:1px 6px}
 .sq a{color:inherit}.sq a:hover{text-decoration:underline}
 @media (max-width:700px){.sq{columns:1}}
+.grp li.pick{cursor:pointer;border-radius:6px;margin:0 -6px;padding:4px 6px}
+.grp li.pick:hover{background:var(--soft)}
+.grp li.pick.on{background:#0d223a;color:#fff}
+.detail{display:none;margin:14px 4px 8px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.detail.open{display:block}
+.detail-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.detail-top h4{margin:0;font-size:15px}
+.detail-top span{color:var(--muted);font-size:12.5px}
+.detail-top button{border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline}
+.detail h5{margin:14px 0 4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.detail ul{list-style:none;margin:0;padding:0}
+.detail li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e9eef4;font-size:13.5px}
+.detail li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail li a:hover{color:var(--brand);text-decoration:underline}
+.detail p{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.kw li{flex-wrap:wrap}
+.kw li small{flex-basis:100%;color:var(--muted);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tagbox{margin-top:14px}
+.tagbox code{background:var(--soft);border-radius:5px;padding:1px 6px;font-size:12.5px}
 .empty{color:var(--muted);text-align:center;padding:24px 0;font-size:13px}
 .notice{background:#fff7e0;border:1px solid #f5dc9a;color:#8a5b00;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:13.5px;display:none}
 @media (max-width:860px){
@@ -133,11 +152,12 @@ td.t a:hover{color:var(--brand)}
 <p class="range-note" id="range-note"></p>
 <div class="grid4">
 <div class="grp"><h3><span>검색</span><span id="g-search">0</span></h3><ul id="l-search"></ul></div>
-<div class="grp"><h3><span>SNS</span><span id="g-sns">0</span></h3><ul id="l-sns"></ul></div>
+<div class="grp"><h3><span>SNS·블로그</span><span id="g-sns">0</span></h3><ul id="l-sns"></ul></div>
 <div class="grp"><h3><span>기타</span><span id="g-etc">0</span></h3><ul id="l-etc"></ul>
 <button class="more" id="more-btn" type="button">기타 유입 자세히 보기</button><ul class="hosts" id="hosts"></ul></div>
 <div class="grp"><h3><span>디바이스</span><span></span></h3><ul id="l-dev"></ul></div>
 </div>
+<div class="detail" id="detail"></div>
 </section>
 
 <div class="two">
@@ -147,6 +167,9 @@ td.t a:hover{color:var(--brand)}
 <section class="card box-card"><h3>유입 키워드</h3><ul class="kw" id="keywords"></ul>
 <p class="range-note">구글은 검색어를 넘겨주지 않아 대부분 네이버·다음·빙 검색어만 보입니다. 구글 검색어는 서치콘솔에서 확인할 수 있습니다.</p></section>
 </div>
+<section class="card box-card tagbox"><h3>꼬리표 링크</h3>
+<p class="range-note" style="margin-top:0">직접 올리는 링크 끝에 <code>?from=이름</code>을 붙이면, 앱이나 메신저에서 출처가 지워져 '직접 유입'으로 잡히던 방문도 어디서 왔는지 셀 수 있습니다. 예) <code>https://howmuchnote.com/moving-cost/?from=nblog.1211</code> · 이름: <code>nblog</code> 네이버 블로그, <code>ncafe</code> 네이버 카페, <code>kakao</code> 카카오톡, <code>insta</code> 인스타그램, <code>threads</code> 스레드. 점 뒤에는 날짜나 글 이름을 자유롭게 적습니다.</p>
+<ul class="kw sq" id="tags"></ul></section>
 <section class="card box-card" style="margin-top:20px"><h3>사이트 내 검색어</h3>
 <p class="range-note" style="margin-top:0">방문자가 하우머치노트 검색창에 직접 입력한 검색어입니다. <b class="nores">결과 없음</b> 표시된 검색어는 아직 글이나 계산기가 없는 주제라서 새 글 후보로 보시면 됩니다.</p>
 <ul class="kw sq" id="searches"></ul></section>
@@ -154,11 +177,11 @@ td.t a:hover{color:var(--brand)}
 
 <script>
 (function(){
-var S={unit:'day',metric:'views',end:null,from:null,to:null,today:null,data:null};
+var S={unit:'day',metric:'views',end:null,from:null,to:null,today:null,data:null,pick:null};
 var TITLES={}, NAMES={};
 var SEARCH=['네이버 검색','구글 검색','다음 검색','빙 검색','줌 검색','야후 검색','기타 검색'];
-var SNS=['카카오톡','카카오스토리','페이스북','트위터(X)','유튜브','인스타그램','기타 SNS'];
-var ETC=['직접 유입','사이트 내 이동','기타 유입'];
+var SNS=['네이버 블로그','네이버 카페','카카오톡','카카오스토리','페이스북','트위터(X)','유튜브','인스타그램','기타 SNS'];
+var ETC=['직접 유입','꼬리표 링크','사이트 내 이동','기타 유입'];
 var $=function(id){return document.getElementById(id)};
 var fmt=function(n){return (n||0).toLocaleString('ko-KR')};
 var esc=function(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML};
@@ -166,7 +189,8 @@ var WD='일월화수목금토';
 function dLabel(d){var t=new Date(d+'T00:00:00Z');return d.replace(/-/g,'.')+' '+WD[t.getUTCDay()]}
 function addDays(d,n){var t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 
-fetch('/admin/titles.json',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(l){l.forEach(function(p){if(p.dt)TITLES[p.u]={t:p.t,d:p.dt};else NAMES[p.u]=p.t});if(S.data)renderPages(S.data)}).catch(function(){});
+fetch('/admin/titles.json',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(l){l.forEach(function(p){if(p.dt)TITLES[p.u]={t:p.t,d:p.dt};else NAMES[p.u]=p.t});if(S.data){renderPages(S.data);renderDetail(S.data);renderKeywords(S.data)}}).catch(function(){});
+function titleOf(p){var i=TITLES[p];return i?i.t:(NAMES[p]||p)}
 
 function load(){
   var q='unit='+S.unit+(S.end?'&end='+S.end:'')+(S.from?'&from='+S.from+'&to='+S.to:'');
@@ -182,7 +206,7 @@ function render(d){
   $('s-tv').textContent=fmt(s.todayViews);$('s-yv').textContent=fmt(s.ydayViews);$('s-av').textContent=fmt(s.totalViews);
   $('s-tu').textContent=fmt(s.todayVisitors);$('s-yu').textContent=fmt(s.ydayVisitors);$('s-au').textContent=fmt(s.totalVisitors);
   var now=new Date();$('asof').textContent=d.today+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+' 기준';
-  renderChart(d);renderRefs(d);renderPages(d);renderKeywords(d);renderSearches(d);
+  renderChart(d);renderRefs(d);renderDetail(d);renderPages(d);renderKeywords(d);renderTags(d);renderSearches(d);
 }
 function renderChart(d){
   var c=$('chart');[].slice.call(c.querySelectorAll('.col')).forEach(function(e){e.remove()});
@@ -200,11 +224,12 @@ function renderChart(d){
   var last=d.series[d.series.length-1];
   $('next').disabled=last.to>=d.today;
   $('sel-title').textContent=d.from===d.to?dLabel(d.from):(d.from.replace(/-/g,'.')+' ~ '+d.to.replace(/-/g,'.'));
-  $('range-note').textContent='막대를 누르면 그 기간의 유입 경로·인기글·키워드를 아래에서 볼 수 있습니다.';
+  $('range-note').textContent='막대를 누르면 그 기간의 유입 경로·인기글·키워드를 아래에서 볼 수 있습니다. 유입 경로 이름을 누르면 그 경로로 들어온 글이 나옵니다.';
 }
 function renderRefs(d){
   var map={};d.refs.forEach(function(r){map[r.n]=(map[r.n]||0)+r.c});
-  function list(id,names,gid){var tot=0,h=names.map(function(n){var v=map[n]||0;tot+=v;return '<li class="'+(v?'':'dim')+'"><span>'+n+'</span><b>'+fmt(v)+'</b></li>'}).join('');$(id).innerHTML=h;if(gid)$(gid).textContent=fmt(tot)}
+  function list(id,names,gid){var tot=0,h=names.map(function(n){var v=map[n]||0;tot+=v;var can=v&&n!=='사이트 내 이동';return '<li class="'+(v?'':'dim')+(can?' pick':'')+(can&&S.pick===n?' on':'')+'"'+(can?' data-n="'+n+'" title="눌러서 이 경로로 들어온 글 보기"':'')+'><span>'+n+'</span><b>'+fmt(v)+'</b></li>'}).join('');$(id).innerHTML=h;if(gid)$(gid).textContent=fmt(tot);
+    [].slice.call($(id).querySelectorAll('.pick')).forEach(function(li){li.onclick=function(){S.pick=S.pick===li.dataset.n?null:li.dataset.n;renderRefs(S.data);renderDetail(S.data)}})}
   list('l-search',SEARCH,'g-search');list('l-sns',SNS,'g-sns');list('l-etc',ETC,'g-etc');
   var dt=0;d.devices.forEach(function(x){dt+=x.c});
   var dv={};d.devices.forEach(function(x){dv[x.d]=x.c});
@@ -221,8 +246,33 @@ function renderSearches(d){
   var l=d.searches||[];
   $('searches').innerHTML=l.map(function(s){return '<li><span><a href="/search/?q='+encodeURIComponent(s.q)+'" target="_blank">'+esc(s.q)+'</a>'+(s.n?'<small style="color:var(--muted)">결과 '+s.n+'개</small>':'<b class="nores">결과 없음</b>')+'</span><b>'+fmt(s.c)+'</b></li>'}).join('')||'<li class="empty" style="display:block;columns:auto">이 기간의 사이트 내 검색 기록이 없습니다.</li>';
 }
+var HINT={'직접 유입':'출처 정보 없이 들어온 방문입니다. 주소 입력·즐겨찾기, 카카오톡·문자·메일 링크, 앱 안 브라우저가 여기에 섞입니다. 홈으로 들어왔으면 주소 입력·즐겨찾기, 모바일로 특정 글에 바로 들어왔으면 메신저·앱 링크일 가능성이 높습니다.',
+  '구글 검색':'구글은 검색어를 넘겨주지 않습니다. 어떤 검색어였는지는 서치콘솔의 실적에서 이 글 주소로 걸러 보면 확인할 수 있습니다.',
+  '네이버 검색':'검색어는 아래 유입 키워드에서 글과 함께 볼 수 있습니다. 네이버 앱에서는 검색어가 빠질 수 있습니다.',
+  '꼬리표 링크':'약속한 이름(nblog, kakao 등)이 아닌 꼬리표가 붙은 방문입니다. 아래 꼬리표 링크 표에서 이름별로 볼 수 있습니다.'};
+function renderDetail(d){
+  var box=$('detail'),n=S.pick;
+  if(!n){box.className='detail';box.innerHTML='';return}
+  var pages=(d.refPages||[]).filter(function(x){return x.n===n}),tot=0;
+  (d.refs||[]).forEach(function(r){if(r.n===n)tot+=r.c});
+  if(!tot){S.pick=null;box.className='detail';box.innerHTML='';return}
+  var dv={};(d.refDevices||[]).forEach(function(x){if(x.n===n)dv[x.d]=x.c});
+  var urls=(d.refUrls||[]).filter(function(x){return x.n===n});
+  var tags=(d.tags||[]).filter(function(x){return x.n===n});
+  var h='<div class="detail-top"><h4>'+esc(n)+' 경로로 들어온 방문 '+fmt(tot)+'</h4><span>PC '+fmt(dv['PC']||0)+' · 모바일 '+fmt(dv['모바일']||0)+'</span><button type="button" id="detail-x">닫기</button></div>';
+  h+='<h5>도착한 글</h5><ul>'+pages.map(function(p){return '<li><span><a href="'+esc(p.p)+'" target="_blank">'+esc(titleOf(p.p))+'</a></span><b>'+fmt(p.c)+'</b></li>'}).join('')+'</ul>';
+  if(urls.length)h+='<h5>출처 게시물</h5><ul>'+urls.map(function(u){return '<li><span><a href="https://'+esc(u.u)+'" target="_blank" rel="noopener noreferrer">'+esc(u.u)+'</a></span><b>'+fmt(u.c)+'</b></li>'}).join('')+'</ul>';
+  if(tags.length)h+='<h5>꼬리표</h5><ul>'+tags.map(function(t){return '<li><span>'+esc(t.t)+'</span><b>'+fmt(t.c)+'</b></li>'}).join('')+'</ul>';
+  if(HINT[n])h+='<p>'+HINT[n]+'</p>';
+  box.innerHTML=h;box.className='detail open';
+  $('detail-x').onclick=function(){S.pick=null;renderRefs(S.data);renderDetail(S.data)};
+}
+function renderTags(d){
+  $('tags').innerHTML=(d.tags||[]).map(function(t){return '<li><span>'+esc(t.t)+'<small style="flex-basis:auto;margin:0">'+esc(t.n)+'</small></span><b>'+fmt(t.c)+'</b></li>'}).join('')||'<li class="empty" style="display:block;columns:auto">이 기간에 꼬리표 링크로 들어온 방문이 없습니다.</li>';
+}
 function renderKeywords(d){
-  $('keywords').innerHTML=d.keywords.map(function(k){return '<li><span>'+esc(k.k)+'</span><b>'+fmt(k.c)+'</b></li>'}).join('')||'<li class="empty" style="display:block">이 기간의 유입 키워드가 없습니다.</li>';
+  var kp={};(d.keywordPages||[]).forEach(function(x){(kp[x.k]=kp[x.k]||[]).push(x)});
+  $('keywords').innerHTML=d.keywords.map(function(k){var to=(kp[k.k]||[]).slice(0,3).map(function(x){return esc(titleOf(x.p))+(kp[k.k].length>1?' '+fmt(x.c):'')}).join(' · ');return '<li><span>'+esc(k.k)+'</span><b>'+fmt(k.c)+'</b>'+(to?'<small title="'+to+'">→ '+to+'</small>':'')+'</li>'}).join('')||'<li class="empty" style="display:block">이 기간의 유입 키워드가 없습니다.</li>';
 }
 function seg(id,key){[].slice.call($(id).children).forEach(function(b){b.onclick=function(){[].slice.call($(id).children).forEach(function(x){x.classList.remove('on')});b.classList.add('on');S[key]=b.dataset.v;
   if(key==='unit'){S.end=S.today;S.from=null;S.to=null;load()}else if(S.data){renderChart(S.data)}}})}
