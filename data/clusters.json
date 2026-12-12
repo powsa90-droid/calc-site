@@ -142,6 +142,13 @@
         "basis": "월 1만 2천~1만 5천 원, 2년 거주",
         "low": 28.8,
         "high": 36
+      },
+      {
+        "slug": "apartment-heating-cost-32pyeong",
+        "item": "아파트 난방비(개별 가스)",
+        "basis": "32평, 겨울 한 달, 우리 집 고지서",
+        "low": 10,
+        "high": 15
       }
     ]
   }
