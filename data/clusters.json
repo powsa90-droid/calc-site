@@ -149,6 +149,13 @@
         "basis": "32평, 겨울 한 달, 우리 집 고지서",
         "low": 10,
         "high": 15
+      },
+      {
+        "slug": "playmat-installation-cost-living-room",
+        "item": "놀이방매트(롤매트)",
+        "basis": "거실·복도 5평, 제품+재단, 우리 집",
+        "rep": 35,
+        "approx": true
       }
     ]
   }
