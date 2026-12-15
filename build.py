@@ -305,7 +305,10 @@ REPEAT_WORDS = ['정리했습니다', '편이 정확합니다', '편이 낫습�
 def build_post(p, posts, calcs_by_slug):
     path = f'/{p["slug"]}/'
     cat = BCATS[p['category']]
-    same = [x for x in posts if x['category'] == p['category'] and x['slug'] != p['slug']][:3]
+    # 최신 글 3개만 걸면 오래된 글은 내부 링크를 못 받아 색인이 늦어진다. 같은 카테고리에서 바로 다음(더 오래된) 글 3개를 돌아가며 건다.
+    peers = [x for x in posts if x['category'] == p['category']]
+    at = next((i for i, x in enumerate(peers) if x['slug'] == p['slug']), 0)
+    same = (peers[at + 1:] + peers[:at])[:3]
     summ = ''
     if p.get('summary'):
         summ = ('<div class="summary"><strong>한눈에 보기</strong><table>'
@@ -517,7 +520,8 @@ def build_cats(calcs):
                 f'<p class="lead">{esc(cat["desc"])}</p><div class="grid">{"".join(card(c) for c in items) or "<p>준비 중입니다.</p>"}</div></main>')
         os.makedirs(os.path.join(SITE, cat['id']), exist_ok=True)
         open(os.path.join(SITE, cat['id'], 'index.html'), 'w', encoding='utf-8').write(
-            page(f'{cat["name"]} 계산기 | {cfg["name"]}', cat['desc'], f'/{cat["id"]}/', body, active=cat['id']))
+            page(f'{cat["name"]} 계산기 | {cfg["name"]}', cat['desc'], f'/{cat["id"]}/', body,
+                 '' if items else '<meta name="robots" content="noindex,follow">\n', active=cat['id']))
 
 
 def strip(t):
@@ -632,9 +636,15 @@ def build_static():
 
 
 def build_feeds(calcs, posts):
-    urls = [('/', cfg['updated'])] + [(f'/{c["id"]}/', cfg['updated']) for c in cfg.get('blog_categories', [])]
+    # 목록 페이지의 lastmod는 그 안에서 가장 최근에 고친 글 날짜로 적는다
+    def latest(items):
+        return max([x.get('updated', x.get('date', cfg['updated'])) for x in items] + [cfg['updated']])
+    more = [p for p in posts if p['category'] not in CL]
+    urls = [('/', latest(posts))]
+    urls += [(f'/{c["id"]}/', latest([p for p in posts if p['category'] == c['id']])) for c in cfg.get('blog_categories', [])]
+    urls += [('/more/', latest(more))] if more else []
     urls += [(f'/{p["slug"]}/', p.get('updated', p['date'])) for p in posts]
-    urls += [('/calculators/', cfg['updated'])] + [(f'/{c["id"]}/', cfg['updated']) for c in cfg['categories']]
+    urls += [('/calculators/', cfg['updated'])] + [(f'/{c["id"]}/', cfg['updated']) for c in cfg['categories'] if any(x['category'] == c['id'] for x in calcs)]
     urls += [(f'/{c["slug"]}/', c.get('updated', cfg['updated'])) for c in calcs]
     urls += [(u, cfg['updated']) for u in ('/about/', '/contact/', '/privacy/')]
     sm = ''.join(f'<url><loc>{D}{u}</loc><lastmod>{d}</lastmod></url>' for u, d in urls)
