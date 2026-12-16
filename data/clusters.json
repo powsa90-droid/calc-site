@@ -41,6 +41,15 @@
     "home": true
    },
    {
+    "slug": "packing-moving-cost-32pyeong",
+    "item": "32평 포장이사",
+    "basis": "30평대, 공개 가격 네 곳 평균, 사다리차·할증 제외",
+    "low": 95,
+    "rep": 123,
+    "high": 150,
+    "approx": true
+   },
+   {
     "slug": "one-room-moving-cost",
     "item": "원룸 반포장이사",
     "basis": "1톤, 3곳 평균",
