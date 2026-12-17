@@ -172,6 +172,15 @@
     "basis": "자재 없이 연결, 서울~경기 권역",
     "low": 1.4,
     "high": 3.7
+   },
+   {
+    "slug": "sofa-disposal-cost",
+    "item": "소파 버리기(스티커)",
+    "basis": "3인용, 지자체 9곳 평균",
+    "low": 0.5,
+    "rep": 0.74,
+    "high": 1,
+    "approx": true
    }
   ]
  }
